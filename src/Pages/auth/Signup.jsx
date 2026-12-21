@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import { signupSchema } from "../../validations/auth.validation";
 import { useAuth } from "../../context/AuthContext";
+import { GOOGLE_AUTH_URL } from "../../config.js";
 
 
 
@@ -63,7 +64,7 @@ const SignupPage = () => {
 
             {/* Google Signup Button */}
             <a
-              href="http://localhost:3000/api/auth/google"
+              href={GOOGLE_AUTH_URL}
               className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
             >
               <svg width="20" height="20" viewBox="0 0 24 24">

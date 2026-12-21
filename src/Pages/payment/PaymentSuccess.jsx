@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { paymentsAPI } from '../../services/api';
+import { API_BASE_URL } from '../../config.js';
 
 const PaymentSuccess = () => {
   const [searchParams] = useSearchParams();
@@ -81,7 +82,7 @@ const PaymentSuccess = () => {
       verificationAttempted.current = true;
       console.log('eSewa payment detected - redirecting to backend for verification');
       // Redirect to backend verification endpoint with query params
-      window.location.href = `http://localhost:3000/api/payments/${type}/verify?oid=${esewaOid}&amt=${esewaAmt}&refId=${esewaRefId}`;
+      window.location.href = `${API_BASE_URL}/payments/${type}/verify?oid=${esewaOid}&amt=${esewaAmt}&refId=${esewaRefId}`;
       return;
     }
 

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { useAuth } from './AuthContext';
+import { SOCKET_URL } from '../config.js';
 
 const SocketContext = createContext(null);
 
@@ -22,7 +23,7 @@ export const SocketProvider = ({ children }) => {
       const token = localStorage.getItem('token');
 
       // Connect to Socket.io server
-      const newSocket = io('http://localhost:3000', {
+      const newSocket = io(SOCKET_URL, {
         auth: { token },
         autoConnect: true,
         transports: ['websocket', 'polling'],

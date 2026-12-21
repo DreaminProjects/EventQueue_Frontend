@@ -1,4 +1,4 @@
-export const API_BASE_URL = 'http://localhost:3000/api';
+export { API_BASE_URL, API_ORIGIN, SOCKET_URL, GOOGLE_AUTH_URL, resolveAssetUrl } from '../config.js';
 
 export const getAuthHeader = () => {
   const token = localStorage.getItem('token');

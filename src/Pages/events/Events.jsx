@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import EventCard from "../../components/events/EventCard";
 import { eventsAPI } from "../../services/api";
