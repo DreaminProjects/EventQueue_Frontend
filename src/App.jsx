@@ -10,28 +10,28 @@ import Footer from './components/common/Footer';
 
 
 // Event pages
-import Events from './pages/events/Events';
-import EventDetail from './pages/events/EventDetail';
-import CreateEvent from './pages/events/CreateEvent';
-import Calendar from './pages/events/Calendar';
+import Events from './Pages/events/Events';
+import EventDetail from './Pages/events/EventDetail';
+import CreateEvent from './Pages/events/CreateEvent';
+import Calendar from './Pages/events/Calendar';
 
 // Shop pages
-import Shop from './pages/shop/Shop';
-import ProductDetail from './pages/shop/ProductDetail';
-import Cart from './pages/shop/Cart';
-import Checkout from './pages/shop/Checkout';
+import Shop from './Pages/shop/Shop';
+import ProductDetail from './Pages/shop/ProductDetail';
+import Cart from './Pages/shop/Cart';
+import Checkout from './Pages/shop/Checkout';
 
 // Venue pages
-import Venues from './pages/venues/Venues';
-import VenueDetail from './pages/venues/VenueDetail';
+import Venues from './Pages/venues/Venues';
+import VenueDetail from './Pages/venues/VenueDetail';
 
 // Payment pages
-import PaymentSuccess from './pages/payment/PaymentSuccess';
-import PaymentFailure from './pages/payment/PaymentFailure';
+import PaymentSuccess from './Pages/payment/PaymentSuccess';
+import PaymentFailure from './Pages/payment/PaymentFailure';
 
 // Profile pages
-import Profile from './pages/profile/Profile';
-import MyTickets from './pages/profile/MyTickets';
+import Profile from './Pages/profile/Profile';
+import MyTickets from './Pages/profile/MyTickets';
 
 // Blog pages
 import Blogs from './Pages/blogs/Blogs';
@@ -45,21 +45,21 @@ import CommunityDetail from './Pages/communities/CommunityDetail';
 import CreateCommunity from './Pages/communities/CreateCommunity';
 
 // Misc pages
-import TestPayment from './pages/misc/TestPayment';
-import TestNotifications from './pages/misc/TestNotifications';
+import TestPayment from './Pages/misc/TestPayment';
+import TestNotifications from './Pages/misc/TestNotifications';
 
 import './App.css';
 import MyVenueBookings from './Pages/venues/MyVenueBookings';
 import MyOrders from './Pages/shop/MyOrders';
-import AdminEvents from './pages/admin/AdminEvents';
+import AdminEvents from './Pages/admin/AdminEvents';
 import RequestHost from './Pages/organizer/RequestHost';
-import AdminProducts from './pages/admin/AdminProducts';
+import AdminProducts from './Pages/admin/AdminProducts';
 import AdminVenues from './Pages/admin/AdminVenues';
 import AdminEventBookings from './Pages/admin/AdminEventBookings';
 import AdminVenueBookings from './Pages/admin/AdminVenueBookings';
 import AdminOrders from './Pages/admin/AdminOrders';
 
-import LoginPage from './pages/auth/Login';
+import LoginPage from './Pages/auth/Login';
 import SignupPage from './Pages/auth/Signup';
 import ForgotPassword from './Pages/auth/ForgotPassword';
 import VerifyCode from './Pages/auth/VerifyCode';
@@ -139,10 +139,10 @@ function App() {
                   {/* Payment Routes */}
                   <Route path="/payment/success" element={<PaymentSuccess />} />
                   <Route path="/payment/failure" element={<PaymentFailure />} />
-                  <Route path="/payment/test" element={<TestPayment />} />
+                  {import.meta.env.DEV && <Route path="/payment/test" element={<TestPayment />} />}
 
                   {/* Test Routes */}
-                  <Route path="/test/notifications" element={<TestNotifications />} />
+                  {import.meta.env.DEV && <Route path="/test/notifications" element={<TestNotifications />} />}
 
                   {/* User Routes */}
                   <Route path="/profile" element={<Profile />} />

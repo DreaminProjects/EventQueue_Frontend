@@ -1,6 +1,7 @@
 import axios from 'axios';
+import { API_BASE_URL } from '../config.js';
 
-const API_BASE = process.env.VITE_API_URL || 'http://localhost:5000/api/events';
+const API_BASE = `${API_BASE_URL}/events`;
 
 export const eventsAPI = {
   getAllAdmin: () => axios.get(`${API_BASE}/admin`),

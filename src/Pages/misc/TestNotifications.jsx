@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNotification } from '../../context/NotificationContext';
 import { useSocket } from '../../context/SocketContext';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config.js';
 
 const TestNotifications = () => {
   const { notifications, unreadCount } = useNotification();
@@ -16,7 +17,7 @@ const TestNotifications = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:3000/api/notifications/test', {
+      const response = await fetch(`${API_BASE_URL}/notifications/test`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

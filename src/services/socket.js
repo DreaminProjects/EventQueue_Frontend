@@ -1,4 +1,5 @@
 import { io } from 'socket.io-client';
+import { SOCKET_URL } from '../config.js';
 
 let socket = null;
 
@@ -7,7 +8,7 @@ export const initializeSocket = (token) => {
     return socket;
   }
 
-  socket = io('http://localhost:3000', {
+  socket = io(SOCKET_URL, {
     auth: {
       token
     },

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from 'lucide-react';
+import { API_BASE_URL } from '../../config.js';
 
 const Calendar = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -16,7 +17,7 @@ const Calendar = () => {
   const fetchEvents = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:3000/api/events?limit=100');
+      const response = await fetch(`${API_BASE_URL}/events?limit=100`);
       const data = await response.json();
       if (data.success) {
         setEvents(data.data.events || []);

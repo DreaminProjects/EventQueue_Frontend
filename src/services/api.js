@@ -13,4 +13,4 @@ export { communityAPI } from './communityApi.js';
 
 
 // Also export utils
-export { API_BASE_URL, getAuthHeader, handleResponse } from './utils.js';
+export { API_BASE_URL, API_ORIGIN, SOCKET_URL, GOOGLE_AUTH_URL, resolveAssetUrl, getAuthHeader, handleResponse } from './utils.js';
