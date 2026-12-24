@@ -118,7 +118,7 @@ const RefundModal = ({ ticket, onClose, onSubmit }) => {
               onChange={handleChange}
               required
               rows="4"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               placeholder="Please provide a detailed reason for your refund request (minimum 10 characters)"
             />
             <p className="text-xs text-gray-500 mt-1">
@@ -144,7 +144,7 @@ const RefundModal = ({ ticket, onClose, onSubmit }) => {
                   name="accountName"
                   value={formData.accountName}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                   placeholder="Full name as per bank account"
                 />
               </div>
@@ -156,7 +156,7 @@ const RefundModal = ({ ticket, onClose, onSubmit }) => {
                   name="accountNumber"
                   value={formData.accountNumber}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                   placeholder="Your bank account number"
                 />
               </div>
@@ -169,7 +169,7 @@ const RefundModal = ({ ticket, onClose, onSubmit }) => {
                     name="bankName"
                     value={formData.bankName}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                     placeholder="e.g., Nepal Bank"
                   />
                 </div>
@@ -181,7 +181,7 @@ const RefundModal = ({ ticket, onClose, onSubmit }) => {
                     name="branch"
                     value={formData.branch}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                     placeholder="Branch name"
                   />
                 </div>

@@ -21,7 +21,7 @@ const PaymentFailure = () => {
           {type === 'order' && (
             <Link
               to="/cart"
-              className="block w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+              className="block w-full px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
             >
               Return to Cart
             </Link>
@@ -29,7 +29,7 @@ const PaymentFailure = () => {
           {type === 'event' && (
             <Link
               to="/events"
-              className="block w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+              className="block w-full px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
             >
               Browse Events
             </Link>
@@ -37,7 +37,7 @@ const PaymentFailure = () => {
           {type === 'venue' && (
             <Link
               to="/venues"
-              className="block w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+              className="block w-full px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
             >
               Browse Venues
             </Link>

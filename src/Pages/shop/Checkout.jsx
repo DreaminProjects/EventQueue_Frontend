@@ -189,7 +189,7 @@ const Checkout = () => {
                       value={formData.fullName}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                     />
                   </div>
                   <div>
@@ -201,7 +201,7 @@ const Checkout = () => {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                     />
                   </div>
                   <div className="md:col-span-2">
@@ -216,7 +216,7 @@ const Checkout = () => {
                       required
                       placeholder="98XXXXXXXX"
                       maxLength="10"
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent ${
+                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent ${
                         phoneError ? 'border-red-500' : 'border-gray-300'
                       }`}
                     />
@@ -242,7 +242,7 @@ const Checkout = () => {
                       value={formData.street}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                     />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -255,7 +255,7 @@ const Checkout = () => {
                         value={formData.state}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white"
                       >
                         <option value="">Select Province</option>
                         {Object.keys(provinceCityData).map((province) => (
@@ -275,7 +275,7 @@ const Checkout = () => {
                         onChange={handleChange}
                         required
                         disabled={!formData.state}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white disabled:bg-gray-100 disabled:cursor-not-allowed"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white disabled:bg-gray-100 disabled:cursor-not-allowed"
                       >
                         <option value="">Select City</option>
                         {availableCities.map((city) => (
@@ -295,7 +295,7 @@ const Checkout = () => {
                         name="zipCode"
                         value={formData.zipCode}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       />
                     </div>
                   </div>
@@ -350,7 +350,7 @@ const Checkout = () => {
                     onClick={() => setPaymentMethod('khalti')}
                     className={`p-4 border-2 rounded-xl flex items-center gap-4 cursor-pointer transition-all ${
                       paymentMethod === 'khalti'
-                        ? 'border-purple-500 bg-purple-50'
+                        ? 'border-primary-500 bg-primary-50'
                         : 'border-gray-200 bg-white hover:border-gray-300'
                     }`}
                   >
@@ -368,7 +368,7 @@ const Checkout = () => {
                     {paymentMethod === 'khalti' && (
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className="h-6 w-6 text-purple-500 ml-auto"
+                        className="h-6 w-6 text-primary-500 ml-auto"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -446,7 +446,7 @@ const Checkout = () => {
                   disabled={loading}
                   className={`w-full mt-6 py-4 text-white rounded-xl font-semibold transition disabled:opacity-50 flex items-center justify-center gap-2 ${
                     paymentMethod === 'khalti'
-                      ? 'bg-purple-600 hover:bg-purple-700'
+                      ? 'bg-primary-600 hover:bg-primary-700'
                       : 'bg-green-600 hover:bg-green-700'
                   }`}
                 >

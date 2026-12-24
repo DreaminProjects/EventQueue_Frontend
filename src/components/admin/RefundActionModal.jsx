@@ -101,7 +101,7 @@ const RefundActionModal = ({ refund, action, onClose, onSubmit }) => {
               </div>
               <div>
                 <p className="text-gray-600">Refund Amount</p>
-                <p className="font-semibold text-indigo-600">
+                <p className="font-semibold text-primary-600">
                   NPR {refund.refundAmount?.toLocaleString()}
                 </p>
               </div>
@@ -137,7 +137,7 @@ const RefundActionModal = ({ refund, action, onClose, onSubmit }) => {
                 value={formData.refundMethod}
                 onChange={handleChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               >
                 <option value="original_payment_method">Original Payment Method</option>
                 <option value="bank_transfer">Bank Transfer</option>
@@ -159,7 +159,7 @@ const RefundActionModal = ({ refund, action, onClose, onSubmit }) => {
                 onChange={handleChange}
                 required
                 placeholder="Enter refund transaction ID"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
             </div>
           )}
@@ -175,7 +175,7 @@ const RefundActionModal = ({ refund, action, onClose, onSubmit }) => {
               onChange={handleChange}
               required={action === 'reject'}
               rows="4"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               placeholder={
                 action === 'reject'
                   ? 'Please provide a reason for rejection (required)'
@@ -199,7 +199,7 @@ const RefundActionModal = ({ refund, action, onClose, onSubmit }) => {
               className={`flex-1 px-4 py-2 text-white rounded-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed ${
                 action === 'reject'
                   ? 'bg-red-600 hover:bg-red-700'
-                  : 'bg-indigo-600 hover:bg-indigo-700'
+                  : 'bg-primary-600 hover:bg-primary-700'
               }`}
             >
               {loading ? 'Processing...' : getButtonText()}

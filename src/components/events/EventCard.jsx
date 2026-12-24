@@ -1,7 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const EventCard = ({ event }) => {
-  const navigate = useNavigate();
 
   const formatDate = (dateString) => {
     if (!dateString) return 'TBD';
@@ -36,13 +35,9 @@ const EventCard = ({ event }) => {
 
   const price = getLowestPrice();
 
-  const handleBookNow = (e) => {
-    e.preventDefault(); // Prevent Link navigation
-    navigate(`/events/${event._id}`);
-  };
 
   return (
-    <Link to={`/events/${event._id}`} className="block hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+    <Link to={`/events/${event._id}`} className="block rounded-xl hover:shadow-card transition-shadow duration-200">
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         {/* Image */}
         <div className="relative h-44 overflow-hidden">
@@ -55,7 +50,7 @@ const EventCard = ({ event }) => {
             }}
           />
           {event.isFeatured && (
-            <span className="absolute top-3 left-3 bg-red-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
+            <span className="absolute top-3 left-3 bg-slate-900 text-white text-xs font-semibold px-3 py-1 rounded-full">
               Featured
             </span>
           )}
@@ -102,15 +97,12 @@ const EventCard = ({ event }) => {
 
           {/* Footer */}
           <div className="flex justify-between items-center pt-4 border-t border-slate-100">
-            <span className={`text-lg font-bold ${price === 0 ? 'text-emerald-500' : 'text-slate-800'}`}>
+            <span className={`text-lg font-bold ${price === 0 ? 'text-emerald-700' : 'text-slate-900'}`}>
               {formatPrice(price, event.currency)}
             </span>
-            <button
-              className="bg-secondary text-white px-4 py-2 rounded-lg text-sm font-medium cursor-pointer bg-slate-900"
-              onClick={handleBookNow}
-            >
-              Book Now
-            </button>
+            <span className="inline-flex min-h-11 items-center bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold">
+              View event
+            </span>
           </div>
         </div>
       </div>

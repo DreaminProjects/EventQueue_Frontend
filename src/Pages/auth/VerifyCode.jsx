@@ -119,7 +119,7 @@ const VerifyCode = () => {
 
           {/* Icon */}
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" strokeWidth="2">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
@@ -131,8 +131,8 @@ const VerifyCode = () => {
             We've sent a 6-digit verification code to
           </p>
           <p className="text-primary text-center text-sm font-medium mb-2">{email}</p>
-          <p className="text-slate-400 text-center text-xs mb-8">
-            (For demo, use code: <span className="font-mono font-bold">123456</span>)
+          <p className="text-slate-500 text-center text-xs mb-8">
+            The code expires soon. If it does not arrive, check spam or request a new one.
           </p>
 
           {/* Error Message */}

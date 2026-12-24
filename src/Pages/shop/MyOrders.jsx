@@ -35,7 +35,7 @@ const MyOrders = () => {
       case 'processing':
         return 'bg-yellow-100 text-yellow-800';
       case 'shipped':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-primary-100 text-primary-800';
       case 'cancelled':
       case 'refunded':
         return 'bg-red-100 text-red-800';

@@ -99,7 +99,7 @@ const Communities = () => {
               />
               {/* <button
                 type="submit"
-                className="px-8 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-medium"
+                className="px-8 py-3 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors font-medium"
               >
                 SEARCH NOW
               </button> */}
@@ -161,7 +161,7 @@ const Communities = () => {
                 className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-all group"
               >
                 {/* Community Avatar */}
-                <div className="h-32 bg-gradient-to-br from-primary to-purple-600 relative">
+                <div className="h-32 bg-primary relative">
                   {community.coverImage && (
                     <img
                       src={community.coverImage}

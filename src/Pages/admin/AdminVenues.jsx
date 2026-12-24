@@ -218,7 +218,7 @@ const AdminVenues = () => {
     return (
       <AdminLayout title="Venues Management" subtitle="Add and manage venue listings">
         <div className="min-h-screen flex justify-center items-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
         </div>
       </AdminLayout>
     );
@@ -231,7 +231,7 @@ const AdminVenues = () => {
           
           <button
             onClick={() => setShowForm(!showForm)}
-            className="px-6 py-3 bg-blue-200 text-black rounded-lg font-medium hover:bg-blue-600 transition"
+            className="px-6 py-3 bg-primary-200 text-black rounded-lg font-medium hover:bg-primary-600 transition"
           >
             {showForm ? 'Cancel' : 'Add Venue'}
           </button>
@@ -255,7 +255,7 @@ const AdminVenues = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
                 <div>
@@ -267,7 +267,7 @@ const AdminVenues = () => {
                     value={formData.type}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   >
                     <option value="">Select Type</option>
                     {VENUE_TYPES.map((type) => (
@@ -286,7 +286,7 @@ const AdminVenues = () => {
                     onChange={handleChange}
                     required
                     placeholder="e.g., Kathmandu"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
                 <div>
@@ -298,7 +298,7 @@ const AdminVenues = () => {
                     name="street"
                     value={formData.street}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
                 <div>
@@ -312,7 +312,7 @@ const AdminVenues = () => {
                     onChange={handleChange}
                     required
                     min="0"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -326,7 +326,7 @@ const AdminVenues = () => {
                       value={formData.minCapacity}
                       onChange={handleChange}
                       min="1"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                     />
                   </div>
                   <div>
@@ -340,7 +340,7 @@ const AdminVenues = () => {
                       onChange={handleChange}
                       required
                       min="1"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                     />
                   </div>
                 </div>
@@ -356,7 +356,7 @@ const AdminVenues = () => {
                   onChange={handleChange}
                   required
                   rows={4}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                 />
               </div>
 
@@ -372,7 +372,7 @@ const AdminVenues = () => {
                       onClick={() => handleAmenityToggle(amenity)}
                       className={`px-4 py-2 rounded-full text-sm transition ${
                         formData.amenities.includes(amenity)
-                          ? 'bg-indigo-600 text-white'
+                          ? 'bg-primary-600 text-white'
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       }`}
                     >
@@ -405,7 +405,7 @@ const AdminVenues = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition disabled:opacity-50"
+                  className="px-6 py-3 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition disabled:opacity-50"
                 >
                   {submitting ? 'Saving...' : editingVenue ? 'Update Venue' : 'Add Venue'}
                 </button>
@@ -454,7 +454,7 @@ const AdminVenues = () => {
                 </div>
               </div>
               <div className="p-4">
-                <span className="text-xs text-indigo-600 font-medium">{venue.type}</span>
+                <span className="text-xs text-primary-600 font-medium">{venue.type}</span>
                 <h3 className="font-semibold text-gray-900 mt-1">{venue.name}</h3>
                 <p className="text-sm text-gray-500 mt-1">
                   {venue.address?.city}, {venue.address?.country || 'Nepal'}
@@ -470,7 +470,7 @@ const AdminVenues = () => {
                 <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t">
                   <button
                     onClick={() => handleEdit(venue)}
-                    className="px-3 py-1 text-sm bg-indigo-100 text-indigo-600 rounded hover:bg-indigo-200"
+                    className="px-3 py-1 text-sm bg-primary-100 text-primary-600 rounded hover:bg-primary-200"
                   >
                     Edit
                   </button>
@@ -482,7 +482,7 @@ const AdminVenues = () => {
                   </button>
                   <button
                     onClick={() => handleToggleFeatured(venue._id)}
-                    className="px-3 py-1 text-sm bg-purple-100 text-purple-600 rounded hover:bg-purple-200"
+                    className="px-3 py-1 text-sm bg-primary-100 text-primary-600 rounded hover:bg-primary-200"
                   >
                     {venue.isFeatured ? 'Unfeature' : 'Feature'}
                   </button>

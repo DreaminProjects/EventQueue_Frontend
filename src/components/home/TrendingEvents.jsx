@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import EventCard from '../events/EventCard';
+import { EmptyState } from '../ui/States';
 
 const TrendingEvents = ({ events = [], loading = false }) => {
   if (loading) {
@@ -8,7 +9,7 @@ const TrendingEvents = ({ events = [], loading = false }) => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-12">
           <div>
             <h2 className="text-3xl font-bold mb-2">Trending Events</h2>
-            <p className="text-slate-500">Don't miss out on these popular events happening near you</p>
+            <p className="text-slate-500">Popular upcoming events</p>
           </div>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -32,7 +33,7 @@ const TrendingEvents = ({ events = [], loading = false }) => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-12">
         <div>
           <h2 className="text-3xl font-bold mb-2">Trending Events</h2>
-          <p className="text-slate-500">Don't miss out on these popular events happening near you</p>
+          <p className="text-slate-500">Popular upcoming events</p>
         </div>
         <Link to="/events" className="flex items-center gap-2 text-primary font-medium hover:underline">
           View All Events
@@ -42,11 +43,20 @@ const TrendingEvents = ({ events = [], loading = false }) => {
           </svg>
         </Link>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {events.map((event) => (
-          <EventCard key={event._id} event={event} />
-        ))}
-      </div>
+      {events.length === 0 ? (
+        <EmptyState
+          title="No events listed yet"
+          message="New events appear here as organizers publish them. Browse all events or host your own."
+          actionLabel="Browse all events"
+          actionTo="/events"
+        />
+      ) : (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {events.map((event) => (
+            <EventCard key={event._id} event={event} />
+          ))}
+        </div>
+      )}
     </section>
   );
 };

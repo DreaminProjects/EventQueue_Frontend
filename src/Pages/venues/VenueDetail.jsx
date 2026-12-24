@@ -192,7 +192,7 @@ const VenueDetail = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex justify-center items-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
   }
@@ -201,7 +201,7 @@ const VenueDetail = () => {
     return (
       <div className="min-h-screen flex flex-col justify-center items-center">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Venue not found</h2>
-        <Link to="/venues" className="text-indigo-600 hover:underline">
+        <Link to="/venues" className="text-primary-600 hover:underline">
           Back to Venues
         </Link>
       </div>
@@ -240,7 +240,7 @@ const VenueDetail = () => {
             <div className="bg-white rounded-xl shadow-sm p-6">
               <div className="flex items-start justify-between">
                 <div>
-                  <span className="inline-block px-3 py-1 text-sm font-medium text-indigo-600 bg-indigo-50 rounded-full">
+                  <span className="inline-block px-3 py-1 text-sm font-medium text-primary-600 bg-primary-50 rounded-full">
                     {venue.type || venue.category}
                   </span>
                   <h1 className="mt-3 text-3xl font-bold text-gray-900">{venue.name}</h1>
@@ -305,7 +305,7 @@ const VenueDetail = () => {
                     value={bookingData.eventName}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
 
@@ -316,7 +316,7 @@ const VenueDetail = () => {
                     value={bookingData.eventType}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   >
                     <option value="">Select type</option>
                     <option value="Wedding">Wedding</option>
@@ -339,7 +339,7 @@ const VenueDetail = () => {
                       onChange={handleChange}
                       required
                       min={new Date().toISOString().split('T')[0]}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                     />
                   </div>
                   <div>
@@ -351,7 +351,7 @@ const VenueDetail = () => {
                       onChange={handleChange}
                       required
                       min={bookingData.startDate || new Date().toISOString().split('T')[0]}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                     />
                   </div>
                 </div>
@@ -365,7 +365,7 @@ const VenueDetail = () => {
                     onChange={handleChange}
                     required
                     min="1"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
 
@@ -383,7 +383,7 @@ const VenueDetail = () => {
                         onChange={handleChange}
                         required
                         placeholder="Your full name"
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
 
@@ -396,7 +396,7 @@ const VenueDetail = () => {
                         onChange={handleChange}
                         required
                         placeholder="your@email.com"
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
 
@@ -410,7 +410,7 @@ const VenueDetail = () => {
                         required
                         placeholder="98XXXXXXXX"
                         maxLength="10"
-                        className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 ${
+                        className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-primary-500 ${
                           phoneError ? 'border-red-500' : 'border-gray-300'
                         }`}
                       />
@@ -453,13 +453,13 @@ const VenueDetail = () => {
                       onClick={() => setPaymentMethod('khalti')}
                       className={`p-3 border-2 rounded-xl flex flex-col items-center gap-2 transition ${
                         paymentMethod === 'khalti'
-                          ? 'border-purple-500 bg-purple-50'
+                          ? 'border-primary-500 bg-primary-50'
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
                     >
-                      <span className="text-purple-600 font-bold">Khalti</span>
+                      <span className="text-primary-600 font-bold">Khalti</span>
                       {paymentMethod === 'khalti' && (
-                        <svg className="w-5 h-5 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="w-5 h-5 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                         </svg>
                       )}
@@ -472,7 +472,7 @@ const VenueDetail = () => {
                   disabled={bookingLoading}
                   className={`w-full py-4 text-white rounded-xl font-semibold transition disabled:opacity-50 ${
                     paymentMethod === 'khalti'
-                      ? 'bg-purple-600 hover:bg-purple-700'
+                      ? 'bg-primary-600 hover:bg-primary-700'
                       : 'bg-green-600 hover:bg-green-700'
                   }`}
                 >

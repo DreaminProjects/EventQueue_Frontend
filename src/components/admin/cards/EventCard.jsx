@@ -85,7 +85,7 @@ const EventCard = ({ event, onEdit, onPublish, onUnpublish, onReject, onDelete, 
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => onEdit(event)}
-            className="flex-1 px-3 py-2 text-sm bg-indigo-100 text-indigo-600 rounded-lg hover:bg-indigo-200 transition font-medium"
+            className="flex-1 px-3 py-2 text-sm bg-primary-100 text-primary-600 rounded-lg hover:bg-primary-200 transition font-medium"
           >
             Edit
           </button>

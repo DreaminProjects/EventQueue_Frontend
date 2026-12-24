@@ -123,8 +123,8 @@ const NotificationDropdown = () => {
       case 'order_placed':
       case 'order_confirmed':
         return (
-          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-            <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+            <svg className="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
           </div>
@@ -217,7 +217,7 @@ const NotificationDropdown = () => {
                     setIsOpen(false);
                   }}
                   className={`block p-4 hover:bg-slate-50 border-b border-slate-100 last:border-0 transition ${
-                    !notification.read ? 'bg-blue-50/50' : ''
+                    !notification.read ? 'bg-primary-50/50' : ''
                   }`}
                 >
                   <div className="flex items-start gap-3">

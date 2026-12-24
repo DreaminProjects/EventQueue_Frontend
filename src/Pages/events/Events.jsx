@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import EventCard from "../../components/events/EventCard";
 import { eventsAPI } from "../../services/api";
+import { ErrorState } from "../../components/ui/States";
 
 const categories = [
   'All',
@@ -34,6 +35,8 @@ const Events = () => {
     location: searchParams.get('location') || ''
   });
 
+  const [loadError, setLoadError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [searchInput, setSearchInput] = useState(filters.search);
   const [locationInput, setLocationInput] = useState(filters.location);
 
@@ -90,15 +93,17 @@ const Events = () => {
         setEvents(response.data.events);
         setPagination(response.data.pagination);
       } catch (error) {
-        console.error('Error fetching events:', error);
+        console.error('Error fetching events:', error?.name || 'Error');
+        setLoadError(true);
         setEvents([]);
       } finally {
         setLoading(false);
       }
     };
 
+    setLoadError(false);
     fetchEvents();
-  }, [filters, pagination.currentPage]);
+  }, [filters, pagination.currentPage, reloadKey]);
 
   const handleCategoryChange = (category) => {
     setFilters(prev => ({ ...prev, category }));
@@ -139,7 +144,7 @@ const Events = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white border-b sticky top-16 z-10">
+      <div className="bg-white border-b sticky top-[70px] z-10">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex flex-col md:flex-row gap-4">
             {/* Search */}
@@ -157,12 +162,14 @@ const Events = () => {
                   <circle cx="11" cy="11" r="8"/>
                   <path d="m21 21-4.35-4.35"/>
                 </svg>
+                <label htmlFor="events-search" className="sr-only">Search events</label>
                 <input
-                  type="text"
-                  placeholder="Search events..."
+                  id="events-search"
+                  type="search"
+                  placeholder="Search events"
                   value={searchInput}
                   onChange={handleSearchChange}
-                  className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                  className="w-full min-h-11 pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
             </div>
@@ -182,12 +189,14 @@ const Events = () => {
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                   <circle cx="12" cy="10" r="3"/>
                 </svg>
+                <label htmlFor="events-location" className="sr-only">Location</label>
                 <input
+                  id="events-location"
                   type="text"
                   placeholder="Location"
                   value={locationInput}
                   onChange={handleLocationChange}
-                  className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                  className="w-full min-h-11 pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
             </div>
@@ -198,11 +207,13 @@ const Events = () => {
             {categories.map((category) => (
               <button
                 key={category}
+                type="button"
+                aria-pressed={filters.category === category}
                 onClick={() => handleCategoryChange(category)}
-                className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                   filters.category === category
-                    ? 'bg-blue-500 text-black'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-primary text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
                 {category}
@@ -213,8 +224,13 @@ const Events = () => {
       </div>
 
       {/* Events Grid */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {loading ? (
+      <div className="max-w-7xl mx-auto px-4 py-8" aria-busy={loading}>
+        {loadError && !loading ? (
+          <ErrorState
+            title="Events could not be loaded"
+            onRetry={() => setReloadKey((k) => k + 1)}
+          />
+        ) : loading ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
               <div key={i} className="bg-white border border-slate-200 rounded-xl overflow-hidden">
@@ -248,7 +264,7 @@ const Events = () => {
                 <button
                   onClick={() => handlePageChange(pagination.currentPage - 1)}
                   disabled={pagination.currentPage === 1}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="min-h-11 px-4 py-2 border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50"
                 >
                   Previous
                 </button>
@@ -268,7 +284,7 @@ const Events = () => {
                 <button
                   onClick={() => handlePageChange(pagination.currentPage + 1)}
                   disabled={pagination.currentPage === pagination.totalPages}
-                  className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="min-h-11 px-4 py-2 border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50"
                 >
                   Next
                 </button>
@@ -286,7 +302,7 @@ const Events = () => {
               </svg>
             </div>
             <h3 className="text-xl font-semibold text-slate-800 mb-2">No events found</h3>
-            <p className="text-slate-500 mb-6">Try adjusting your filters or search terms</p>
+            <p className="text-slate-500 mb-6">No events match those filters yet. Clear them to see everything coming up.</p>
             <button
               onClick={() => {
                 setFilters({ category: 'All', search: '', location: '' });
@@ -294,7 +310,7 @@ const Events = () => {
                 setLocationInput('');
                 setSearchParams({});
               }}
-              className="text-primary font-medium hover:underline"
+              className="inline-flex min-h-11 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover"
             >
               Clear all filters
             </button>

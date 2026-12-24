@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useNotification } from '../../context/NotificationContext';
@@ -61,13 +61,28 @@ const Header = () => {
         </Link>
 
         {/* Navigation - centered with larger text */}
-        <nav className="hidden lg:flex items-center gap-10">
-          <Link to="/" className="text-slate-600 text-[16px] font-medium hover:text-primary transition-colors">Home</Link>
-          <Link to="/events" className="text-slate-600 text-[16px] font-medium hover:text-primary transition-colors">Events</Link>
-          <Link to="/shop" className="text-slate-600 text-[16px] font-medium hover:text-primary transition-colors">Shop</Link>
-          <Link to="/venues" className="text-slate-600 text-[16px] font-medium hover:text-primary transition-colors">Venues</Link>
-          <Link to="/blogs" className="text-slate-600 text-[16px] font-medium hover:text-primary transition-colors">Blogs</Link>
-          <Link to="/communities" className="text-slate-600 text-[16px] font-medium hover:text-primary transition-colors">Communities</Link>
+        <nav className="hidden lg:flex items-center gap-2" aria-label="Primary">
+          {[
+            ['/', 'Home'],
+            ['/events', 'Events'],
+            ['/shop', 'Shop'],
+            ['/venues', 'Venues'],
+            ['/blogs', 'Blogs'],
+            ['/communities', 'Communities'],
+          ].map(([to, label]) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              className={({ isActive }) =>
+                `rounded-lg px-3 py-2 text-[15px] font-medium transition-colors ${
+                  isActive ? 'text-primary bg-primary-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
         {/* Actions - pushed right */}
@@ -75,8 +90,8 @@ const Header = () => {
           {/* Calendar Icon */}
           <Link
             to="/calendar"
-            className="relative w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors"
-            title="Events Calendar"
+            className="relative w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors"
+            aria-label="Events calendar"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -89,7 +104,8 @@ const Header = () => {
           {/* Cart Icon */}
           <Link
             to="/cart"
-            className="relative w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors"
+            aria-label={cartItemCount > 0 ? `Cart, ${cartItemCount} items` : 'Cart'}
+            className="relative w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z" />
@@ -97,7 +113,7 @@ const Header = () => {
               <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" />
             </svg>
             {cartItemCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-indigo-600 text-white text-xs font-bold rounded-full flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-white text-xs font-bold rounded-full flex items-center justify-center">
                 {cartItemCount > 99 ? '99+' : cartItemCount}
               </span>
             )}
@@ -107,7 +123,11 @@ const Header = () => {
           {isAuthenticated && (
             <div className="relative" ref={notificationRef}>
               <button
-                className="relative w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors"
+                type="button"
+                aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+                aria-expanded={isNotificationOpen}
+                aria-haspopup="true"
+                className="relative w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors"
                 onClick={() => setIsNotificationOpen(!isNotificationOpen)}
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -129,7 +149,7 @@ const Header = () => {
                     {unreadCount > 0 && (
                       <button
                         onClick={markAllAsRead}
-                        className="text-xs text-indigo-600 hover:underline"
+                        className="text-xs text-primary-600 hover:underline"
                       >
                         Mark all as read
                       </button>
@@ -145,10 +165,11 @@ const Header = () => {
                       </div>
                     ) : (
                       notifications.slice(0, 10).map((notification) => (
-                        <div
+                        <button
+                          type="button"
                           key={notification._id}
-                          className={`px-4 py-3 border-b border-slate-50 hover:bg-slate-50 cursor-pointer ${
-                            !notification.read ? 'bg-indigo-50/50' : ''
+                          className={`block w-full text-left px-4 py-3 border-b border-slate-50 hover:bg-slate-50 ${
+                            !notification.read ? 'bg-primary-50/50' : ''
                           }`}
                           onClick={() => markAsRead(notification._id)}
                         >
@@ -157,7 +178,7 @@ const Header = () => {
                           <p className="text-xs text-slate-400 mt-1">
                             {formatTimeAgo(notification.createdAt)}
                           </p>
-                        </div>
+                        </button>
                       ))
                     )}
                   </div>
@@ -169,7 +190,10 @@ const Header = () => {
           {isAuthenticated ? (
             <div className="relative" ref={profileRef}>
               <button
-                className="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100"
+                type="button"
+                aria-expanded={isProfileOpen}
+                aria-haspopup="true"
+                className="flex items-center gap-2 min-h-11 p-2 rounded-lg hover:bg-slate-100"
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
               >
                 {user?.avatar ? (
@@ -179,7 +203,7 @@ const Header = () => {
                     className="w-10 h-10 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-blue-300 text-white flex items-center justify-center font-semibold text-lg">
+                  <div className="w-10 h-10 rounded-full bg-primary-300 text-white flex items-center justify-center font-semibold text-lg">
                     {user?.fullName?.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -286,14 +310,14 @@ const Header = () => {
                 </svg>
                 Login
               </Link>
-              <Link to="/signup" className="bg-secondary text-white px-6 py-2.5 rounded-lg text-[15px] font-semibold bg-slate-900 transition-colors">
+              <Link to="/signup" className="inline-flex min-h-11 items-center bg-primary text-white px-5 rounded-lg text-[15px] font-semibold hover:bg-primary-hover transition-colors">
                 Sign Up
               </Link>
             </>
           )}
 
           {/* Mobile Menu Button */}
-          <button className="lg:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <button type="button" className="lg:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-slate-100" aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(!isMenuOpen)}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="3" y1="12" x2="21" y2="12"/>
               <line x1="3" y1="6" x2="21" y2="6"/>
@@ -306,7 +330,7 @@ const Header = () => {
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white">
-          <nav className="flex flex-col p-4">
+          <nav className="flex flex-col p-4" aria-label="Mobile">
             <Link to="/" className="py-3 text-slate-600 font-medium hover:text-primary" onClick={() => setIsMenuOpen(false)}>Discover</Link>
             <Link to="/events" className="py-3 text-slate-600 font-medium hover:text-primary" onClick={() => setIsMenuOpen(false)}>Events</Link>
             <Link to="/shop" className="py-3 text-slate-600 font-medium hover:text-primary" onClick={() => setIsMenuOpen(false)}>Shop</Link>
@@ -316,7 +340,7 @@ const Header = () => {
             <Link to="/cart" className="py-3 text-slate-600 font-medium hover:text-primary flex items-center gap-2" onClick={() => setIsMenuOpen(false)}>
               Cart
               {cartItemCount > 0 && (
-                <span className="px-2 py-0.5 bg-indigo-600 text-white text-xs font-bold rounded-full">
+                <span className="px-2 py-0.5 bg-primary text-white text-xs font-bold rounded-full">
                   {cartItemCount}
                 </span>
               )}
@@ -327,7 +351,7 @@ const Header = () => {
             {!isAuthenticated && (
               <div className="flex gap-3 mt-4 pt-4 border-t border-slate-200">
                 <Link to="/login" className="flex-1 text-center py-2 border border-slate-300 rounded-lg font-medium" onClick={() => setIsMenuOpen(false)}>Login</Link>
-                <Link to="/signup" className="flex-1 text-center py-2 bg-secondary text-white rounded-lg font-medium" onClick={() => setIsMenuOpen(false)}>Sign Up</Link>
+                <Link to="/signup" className="flex-1 text-center py-2.5 bg-primary text-white rounded-lg font-medium" onClick={() => setIsMenuOpen(false)}>Sign Up</Link>
               </div>
             )}
           </nav>

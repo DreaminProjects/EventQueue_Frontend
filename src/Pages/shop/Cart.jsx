@@ -31,7 +31,7 @@ const Cart = () => {
           <p className="text-gray-500 mb-8">Looks like you haven't added anything to your cart yet.</p>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+            className="inline-flex items-center gap-2 bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition"
           >
             <ArrowLeft size={20} />
             Continue Shopping
@@ -132,14 +132,14 @@ const Cart = () => {
 
               <button
                 onClick={handleCheckout}
-                className="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+                className="w-full mt-6 bg-primary-600 text-white py-3 rounded-lg font-semibold hover:bg-primary-700 transition"
               >
                 Proceed to Checkout
               </button>
 
               <Link
                 to="/shop"
-                className="block text-center text-blue-600 hover:underline mt-4 text-sm"
+                className="block text-center text-primary-600 hover:underline mt-4 text-sm"
               >
                 Continue Shopping
               </Link>

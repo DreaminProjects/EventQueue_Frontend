@@ -215,7 +215,7 @@ const PaymentSuccess = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col justify-center items-center bg-gray-50">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600 mb-4"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary-600 mb-4"></div>
         <p className="text-gray-600">Verifying payment...</p>
       </div>
     );
@@ -234,7 +234,7 @@ const PaymentSuccess = () => {
           <p className="text-gray-600 mb-8">{error}</p>
           <Link
             to="/"
-            className="inline-block px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+            className="inline-block px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
           >
             Go Home
           </Link>
@@ -277,7 +277,7 @@ const PaymentSuccess = () => {
           {type === 'order' && (
             <Link
               to="/my-orders"
-              className="block w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+              className="block w-full px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
             >
               View My Orders
             </Link>
@@ -285,7 +285,7 @@ const PaymentSuccess = () => {
           {type === 'event' && (
             <Link
               to="/my-tickets"
-              className="block w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+              className="block w-full px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
             >
               View My Tickets
             </Link>
@@ -293,7 +293,7 @@ const PaymentSuccess = () => {
           {type === 'venue' && (
             <Link
               to="/my-venue-bookings"
-              className="block w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+              className="block w-full px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
             >
               View My Venue Bookings
             </Link>

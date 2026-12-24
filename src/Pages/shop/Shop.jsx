@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { productsAPI } from "../../services/api";
 import { useCart } from "../../context/CartContext";
 import { useToast } from "../../context/ToastContext";
+import { Clapperboard, PenLine, Crown, Shirt, Backpack, Palette, Trophy, Laptop } from "lucide-react";
 
 // ...existing code...
 
@@ -12,65 +13,65 @@ const SHOP_CATEGORIES = [
     id: 'event-gears',
     name: 'Event Gears',
     description: 'Pro cameras, sound, lighting',
-    icon: '🎬',
+    icon: Clapperboard,
     filter: 'Tech & Gadgets',
   },
   {
     id: 'signed-products',
     name: 'Signed Products',
     description: 'Celebrity autographs & memorabilia',
-    icon: '✍️',
+    icon: PenLine,
     filter: 'Merchandise',
   },
   {
     id: 'chess-gaming',
     name: 'Chess & Gaming',
     description: 'Tournament boards & equipment',
-    icon: '♟️',
+    icon: Crown,
     filter: 'Sports & Fitness',
   },
   {
     id: 'event-apparel',
     name: 'Event Apparel',
     description: 'Community & festival clothing',
-    icon: '👕',
+    icon: Shirt,
     filter: 'Event Apparel',
   },
   {
     id: 'accessories',
     name: 'Accessories',
     description: 'Badges, wristbands, backdrops',
-    icon: '🎒',
+    icon: Backpack,
     filter: 'Bags & Accessories',
   },
   {
     id: 'festival-items',
     name: 'Festival Items',
     description: 'Holi colors, traditional items',
-    icon: '🎨',
+    icon: Palette,
     filter: 'Event Supplies',
   },
   {
     id: 'sports-gear',
     name: 'Sports Gear',
     description: 'Jerseys, equipment, accessories',
-    icon: '⚽',
+    icon: Trophy,
     filter: 'Sports & Fitness',
   },
   {
     id: 'tech-community',
     name: 'Tech Community',
     description: 'Meetup & hackathon merch',
-    icon: '💻',
+    icon: Laptop,
     filter: 'Tech & Gadgets',
   },
 ];
 
 const FILTER_TAGS = [
   { name: 'Pro Equipment', color: 'bg-gray-800 text-white' },
-  { name: 'Signed Products', color: 'bg-indigo-600 text-white' },
-  { name: 'Gaming Gear', color: 'bg-orange-500 text-white' },
-  { name: 'Festive Items', color: 'bg-red-500 text-white' },
+  { name: 'Signed Products', color: 'bg-primary text-white' },
+  { name: 'Gaming Gear', color: 'bg-slate-700 text-white' },
+  { name: 'Festive Items', color: 'bg-slate-700 text-white' },
 ];
 
 // Star rating component
@@ -178,19 +179,19 @@ const Shop = () => {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
             <div className="text-center">
-              <p className="text-3xl font-bold text-indigo-600">500+</p>
+              <p className="text-3xl font-bold text-primary-600">500+</p>
               <p className="text-gray-500 text-sm">Products</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-bold text-indigo-600">50+</p>
+              <p className="text-3xl font-bold text-primary-600">50+</p>
               <p className="text-gray-500 text-sm">Signed Items</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-bold text-indigo-600">100%</p>
+              <p className="text-3xl font-bold text-primary-600">100%</p>
               <p className="text-gray-500 text-sm">Authentic</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-bold text-indigo-600 italic">Fast</p>
+              <p className="text-3xl font-bold text-primary-600 italic">Fast</p>
               <p className="text-gray-500 text-sm">Delivery</p>
             </div>
           </div>
@@ -209,11 +210,11 @@ const Shop = () => {
               onClick={() => handleCategoryClick(category.filter)}
               className={`p-6 rounded-xl border-2 transition-all text-left ${
                 selectedCategory === category.filter
-                  ? 'border-indigo-500 bg-indigo-50'
-                  : 'border-gray-200 bg-white hover:border-indigo-300 hover:shadow-md'
+                  ? 'border-primary-500 bg-primary-50'
+                  : 'border-gray-200 bg-white hover:border-primary-300 hover:shadow-md'
               }`}
             >
-              <span className="text-3xl mb-3 block">{category.icon}</span>
+              <category.icon className="h-8 w-8 mb-3 text-primary" aria-hidden="true" />
               <h3 className="font-semibold text-gray-900">{category.name}</h3>
               <p className="text-sm text-gray-500 mt-1">{category.description}</p>
             </button>
@@ -239,7 +240,7 @@ const Shop = () => {
         {/* Products Grid */}
         {loading ? (
           <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
           </div>
         ) : products.length === 0 ? (
           <div className="text-center py-16">
@@ -262,7 +263,7 @@ const Shop = () => {
                   />
                   {/* Badge */}
                   {product.isFeatured && (
-                    <span className="absolute top-3 left-3 px-2 py-1 bg-indigo-600 text-white text-xs font-medium rounded">
+                    <span className="absolute top-3 left-3 px-2 py-1 bg-primary-600 text-white text-xs font-medium rounded">
                       Signed Products
                     </span>
                   )}
@@ -296,7 +297,7 @@ const Shop = () => {
                       className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1 transition ${
                         product.stock === 0
                           ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
-                          : 'bg-indigo-600 text-white hover:bg-indigo-700'
+                          : 'bg-primary-600 text-white hover:bg-primary-700'
                       }`}
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -319,8 +320,8 @@ const Shop = () => {
                 key={i + 1}
                 className={`px-4 py-2 rounded-lg transition ${
                   pagination.currentPage === i + 1
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-white text-gray-700 border hover:border-indigo-500'
+                    ? 'bg-primary-600 text-white'
+                    : 'bg-white text-gray-700 border hover:border-primary-500'
                 }`}
               >
                 {i + 1}

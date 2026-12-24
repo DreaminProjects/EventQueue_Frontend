@@ -86,7 +86,7 @@ const TestNotifications = () => {
           <button
             onClick={sendTestNotification}
             disabled={loading || !connected}
-            className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:bg-slate-300 disabled:cursor-not-allowed"
+            className="bg-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-700 transition disabled:bg-slate-300 disabled:cursor-not-allowed"
           >
             {loading ? 'Sending...' : '📤 Send Test Notification'}
           </button>
@@ -108,7 +108,7 @@ const TestNotifications = () => {
         <div className="bg-white rounded-xl shadow-lg p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold">Current Notifications</h2>
-            <span className="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold">
+            <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-semibold">
               {unreadCount} Unread
             </span>
           </div>
@@ -128,7 +128,7 @@ const TestNotifications = () => {
                   key={notification._id}
                   className={`p-4 border rounded-lg ${
                     !notification.read
-                      ? 'bg-indigo-50 border-indigo-200'
+                      ? 'bg-primary-50 border-primary-200'
                       : 'bg-slate-50 border-slate-200'
                   }`}
                 >
@@ -137,7 +137,7 @@ const TestNotifications = () => {
                       <div className="flex items-center gap-2">
                         <h3 className="font-semibold text-slate-800">{notification.title}</h3>
                         {!notification.read && (
-                          <span className="w-2 h-2 bg-indigo-600 rounded-full"></span>
+                          <span className="w-2 h-2 bg-primary-600 rounded-full"></span>
                         )}
                       </div>
                       <p className="text-sm text-slate-600 mt-1">{notification.message}</p>
@@ -154,9 +154,9 @@ const TestNotifications = () => {
         </div>
 
         {/* Instructions */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mt-6">
-          <h3 className="font-semibold text-blue-900 mb-2">📋 Testing Instructions</h3>
-          <ol className="list-decimal list-inside space-y-2 text-blue-800 text-sm">
+        <div className="bg-primary-50 border border-primary-200 rounded-xl p-6 mt-6">
+          <h3 className="font-semibold text-primary-900 mb-2">📋 Testing Instructions</h3>
+          <ol className="list-decimal list-inside space-y-2 text-primary-800 text-sm">
             <li>Make sure the backend server is running on port 3000</li>
             <li>Ensure you're logged in (Socket connection requires authentication)</li>
             <li>Check that "Socket Connected" shows ✅ Connected above</li>

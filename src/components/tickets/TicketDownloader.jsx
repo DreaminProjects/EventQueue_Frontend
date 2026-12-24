@@ -101,7 +101,7 @@ const TicketDownloader = ({ ticket, onClose }) => {
           <div
             ref={ticketRef}
             style={{
-              background: 'linear-gradient(135deg, #6366f1 0%, #9333ea 100%)',
+              background: 'linear-gradient(135deg, #6d28d9 0%, #9333ea 100%)',
               borderRadius: '16px',
               overflow: 'hidden',
               fontFamily: 'system-ui, -apple-system, sans-serif',
@@ -236,7 +236,7 @@ const TicketDownloader = ({ ticket, onClose }) => {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <p style={{ fontSize: '13px', color: '#6b7280', marginBottom: '4px' }}>Total Amount</p>
-                  <p style={{ fontSize: '22px', fontWeight: 'bold', color: '#6366f1' }}>
+                  <p style={{ fontSize: '22px', fontWeight: 'bold', color: '#6d28d9' }}>
                     NPR {ticket.totalPrice?.toLocaleString() || '0'}
                   </p>
                 </div>
@@ -244,7 +244,7 @@ const TicketDownloader = ({ ticket, onClose }) => {
             </div>
 
             {/* Decorative Divider */}
-            <div style={{ position: 'relative', height: '32px', background: 'linear-gradient(135deg, #6366f1 0%, #9333ea 100%)' }}>
+            <div style={{ position: 'relative', height: '32px', background: 'linear-gradient(135deg, #6d28d9 0%, #9333ea 100%)' }}>
               <div style={{
                 position: 'absolute',
                 top: '-16px',
@@ -266,7 +266,7 @@ const TicketDownloader = ({ ticket, onClose }) => {
 
             {/* Bottom Section - QR Code */}
             <div style={{
-              background: 'linear-gradient(135deg, #6366f1 0%, #9333ea 100%)',
+              background: 'linear-gradient(135deg, #6d28d9 0%, #9333ea 100%)',
               padding: '32px',
               textAlign: 'center'
             }}>
@@ -321,7 +321,7 @@ const TicketDownloader = ({ ticket, onClose }) => {
           </button>
           <button
             onClick={downloadTicket}
-            className="flex-1 px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition flex items-center justify-center gap-2"
+            className="flex-1 px-6 py-3 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition flex items-center justify-center gap-2"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

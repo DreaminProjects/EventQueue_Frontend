@@ -149,7 +149,7 @@ const AdminEventBookings = () => {
       case 'pending':
         return 'bg-yellow-100 text-yellow-800';
       case 'approved':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-primary-100 text-primary-800';
       case 'rejected':
         return 'bg-red-100 text-red-800';
       case 'processed':
@@ -184,7 +184,7 @@ const AdminEventBookings = () => {
             onClick={() => setActiveTab('bookings')}
             className={`${
               activeTab === 'bookings'
-                ? 'border-indigo-500 text-indigo-600'
+                ? 'border-primary-500 text-primary-600'
                 : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
             } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
           >
@@ -194,7 +194,7 @@ const AdminEventBookings = () => {
             onClick={() => setActiveTab('refunds')}
             className={`${
               activeTab === 'refunds'
-                ? 'border-indigo-500 text-indigo-600'
+                ? 'border-primary-500 text-primary-600'
                 : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
             } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center gap-2`}
           >
@@ -342,9 +342,9 @@ const AdminEventBookings = () => {
                 <p className="text-sm text-yellow-600 font-medium">Pending</p>
                 <p className="text-2xl font-bold text-yellow-900">{refundStats.pending}</p>
               </div>
-              <div className="bg-blue-50 p-4 rounded-lg">
-                <p className="text-sm text-blue-600 font-medium">Approved</p>
-                <p className="text-2xl font-bold text-blue-900">{refundStats.approved}</p>
+              <div className="bg-primary-50 p-4 rounded-lg">
+                <p className="text-sm text-primary-600 font-medium">Approved</p>
+                <p className="text-2xl font-bold text-primary-900">{refundStats.approved}</p>
               </div>
               <div className="bg-green-50 p-4 rounded-lg">
                 <p className="text-sm text-green-600 font-medium">Processed</p>
@@ -461,7 +461,7 @@ const AdminEventBookings = () => {
                           {refund.status === 'approved' && (
                             <button
                               onClick={() => handleRefundAction(refund, 'process')}
-                              className="text-indigo-600 hover:text-indigo-900"
+                              className="text-primary-600 hover:text-primary-900"
                             >
                               Mark Processed
                             </button>

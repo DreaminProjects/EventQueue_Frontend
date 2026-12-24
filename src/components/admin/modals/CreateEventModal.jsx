@@ -462,7 +462,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
 
             {/* Online Event Details */}
             {(eventData.venueType === 'online' || eventData.venueType === 'hybrid') && (
-              <div className="space-y-4 p-4 bg-blue-50 rounded-lg">
+              <div className="space-y-4 p-4 bg-primary-50 rounded-lg">
                 <h4 className="font-medium text-slate-700">Online Event Details</h4>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">
@@ -584,7 +584,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
 
                 {/* Ticket Summary */}
                 {eventData.ticketTypes.length > 0 && (
-                  <div className="p-4 bg-gradient-to-br from-primary/5 to-blue-50 rounded-lg border border-primary/20">
+                  <div className="p-4 bg-primary rounded-lg border border-primary/20">
                     <h4 className="font-semibold text-slate-800 mb-3">Ticket Summary</h4>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
@@ -593,7 +593,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
                       </div>
                       <div>
                         <p className="text-xs text-slate-600 mb-1">Potential Revenue</p>
-                        <p className="text-2xl font-bold text-blue-600">NPR {calculatePotentialRevenue().toLocaleString()}</p>
+                        <p className="text-2xl font-bold text-primary-600">NPR {calculatePotentialRevenue().toLocaleString()}</p>
                       </div>
                     </div>
                   </div>
@@ -790,7 +790,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
 
                 {eventData.isFree && (
                   <div className="pt-4 border-t border-slate-200">
-                    <span className="inline-block px-4 py-2 bg-blue-100 text-blue-700 font-semibold rounded-lg">
+                    <span className="inline-block px-4 py-2 bg-primary-100 text-primary-700 font-semibold rounded-lg">
                       FREE EVENT
                     </span>
                   </div>
@@ -799,7 +799,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
             </div>
 
             {/* Confirmation Message */}
-            <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <div className="p-4 bg-primary-50 rounded-lg border border-primary-200">
               <p className="text-sm text-slate-700">
                 Please review all the information carefully. Once you create the event, it will be saved as a draft and can be edited later.
               </p>
@@ -842,7 +842,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
                       currentStep === step.number
                         ? 'bg-slate-400 text-black'
                         : currentStep > step.number
-                        ? 'bg-blue-500 text-white'
+                        ? 'bg-primary-500 text-white'
                         : 'bg-slate-200 text-black-500'
                     }`}
                   >
@@ -862,7 +862,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
                 </div>
                 {index < steps.length - 1 && (
                   <div className={`w-12 md:w-20 h-0.5 mx-2 ${
-                    currentStep > step.number ? 'bg-blue-500' : 'bg-slate-200'
+                    currentStep > step.number ? 'bg-primary-500' : 'bg-slate-200'
                   }`} />
                 )}
               </div>
@@ -881,7 +881,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
             type="button"
             onClick={handlePrevious}
             disabled={currentStep === 1}
-            className="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg bg-blue-300 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg bg-primary-300 transition font-medium disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Previous
           </button>
@@ -894,7 +894,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
             <button
               type="button"
               onClick={handleNext}
-              className="px-6 py-3 bg-blue-400 text-black rounded-lg hover:bg-primary/90 transition font-medium flex items-center gap-2"
+              className="px-6 py-3 bg-primary-400 text-black rounded-lg hover:bg-primary/90 transition font-medium flex items-center gap-2"
             >
               Next
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -905,7 +905,7 @@ const CreateEventModal = ({ onClose, onSave }) => {
             <button
               type="button"
               onClick={handleSubmit}
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium flex items-center gap-2"
+              className="px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition font-medium flex items-center gap-2"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />

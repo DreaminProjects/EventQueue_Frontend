@@ -62,7 +62,7 @@ const Venues = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Title */}
           <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-blue-600 mb-4 italic">
+            <h1 className="text-5xl md:text-6xl font-bold text-primary-600 mb-4 italic">
               Spot your desired Venues
             </h1>
             <p className="text-lg text-gray-700 italic">
@@ -93,7 +93,7 @@ const Venues = () => {
                   placeholder="Search venues..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 />
               </div>
 
@@ -101,7 +101,7 @@ const Venues = () => {
               <select
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
-                className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 w-full md:w-48"
+                className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 w-full md:w-48"
               >
                 {VENUE_TYPES.map((type) => (
                   <option key={type} value={type}>
@@ -116,7 +116,7 @@ const Venues = () => {
                 placeholder="All Locations"
                 value={cityFilter}
                 onChange={(e) => setCityFilter(e.target.value)}
-                className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 w-full md:w-48"
+                className="px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 w-full md:w-48"
               />
             </div>
           </div>
@@ -130,7 +130,7 @@ const Venues = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+            className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 text-sm"
           >
             <option value="-createdAt">Newest First</option>
             <option value="pricing.basePrice">Price: Low to High</option>
@@ -144,7 +144,7 @@ const Venues = () => {
         {/* Venues Grid */}
         {loading ? (
           <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
           </div>
         ) : filteredVenues.length === 0 ? (
           <div className="text-center py-16">
@@ -173,7 +173,7 @@ const Venues = () => {
                 <div className="p-5">
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-xs text-indigo-600 font-medium">
+                      <span className="text-xs text-primary-600 font-medium">
                         {venue.type}
                       </span>
                       <h3 className="font-semibold text-gray-900 mt-1 text-lg">
@@ -268,7 +268,7 @@ const Venues = () => {
                       </span>
                       <span className="text-gray-500 text-sm">/day</span>
                     </div>
-                    <span className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg group-hover:bg-indigo-700 transition">
+                    <span className="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg group-hover:bg-primary-700 transition">
                       View Details
                     </span>
                   </div>
@@ -287,8 +287,8 @@ const Venues = () => {
                 onClick={() => fetchVenues(i + 1)}
                 className={`px-4 py-2 rounded-lg ${
                   pagination.currentPage === i + 1
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-white text-gray-700 border hover:border-indigo-500'
+                    ? 'bg-primary-600 text-white'
+                    : 'bg-white text-gray-700 border hover:border-primary-500'
                 }`}
               >
                 {i + 1}

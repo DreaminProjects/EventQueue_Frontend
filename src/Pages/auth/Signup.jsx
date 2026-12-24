@@ -272,21 +272,21 @@ const SignupPage = () => {
             alt="Event Speaker"
             className="w-full h-full object-cover object-top"
           />
-          {/* White card overlay to hide watermark */}
-          <div className="absolute bottom-8 right-8 left-8 bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-xl">
+          {/* Summary card (replace photo with an owned/licensed one) */}
+          <div className="absolute bottom-8 right-8 left-8 bg-white p-6 rounded-lg border border-slate-200">
             <h3 className="text-lg font-semibold text-slate-800 mb-4">Why Join EventQueue?</h3>
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-sm text-slate-600">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
-                Access to 5000+ exclusive events
+                Book tickets and venues
               </li>
               <li className="flex items-center gap-3 text-sm text-slate-600">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
-                Discounts and special offers
+                Follow communities and blogs
               </li>
               <li className="flex items-center gap-3 text-sm text-slate-600">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5">
