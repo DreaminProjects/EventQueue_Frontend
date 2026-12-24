@@ -29,7 +29,7 @@ const FAQ = () => {
       {/* Header - Simple Slate Gray instead of Purple Gradient */}
       <div className="bg-slate-50 border-b border-slate-200 py-16">
         <div className="max-w-4xl mx-auto px-4 lg:px-8 text-center">
-          <span className="text-indigo-600 font-bold tracking-widest uppercase text-xs">Help Center</span>
+          <span className="text-primary-600 font-bold tracking-widest uppercase text-xs">Help Center</span>
           <h1 className="text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
             Frequently Asked Questions
           </h1>
@@ -47,7 +47,7 @@ const FAQ = () => {
               key={index}
               className={`border rounded-xl transition-all duration-200 ${
                 openIndex === index 
-                ? 'border-indigo-200 bg-indigo-50/30' 
+                ? 'border-primary-200 bg-primary-50/30' 
                 : 'border-slate-200 bg-white hover:border-slate-300'
               }`}
             >
@@ -56,14 +56,14 @@ const FAQ = () => {
                 className="w-full px-6 py-5 flex items-center justify-between text-left"
               >
                 <h3 className={`text-base font-semibold transition-colors ${
-                  openIndex === index ? 'text-indigo-700' : 'text-slate-900'
+                  openIndex === index ? 'text-primary-700' : 'text-slate-900'
                 }`}>
                   {faq.question}
                 </h3>
                 <ChevronDown
                   size={20}
                   className={`text-slate-400 transition-transform duration-300 ${
-                    openIndex === index ? 'rotate-180 text-indigo-600' : ''
+                    openIndex === index ? 'rotate-180 text-primary-600' : ''
                   }`}
                 />
               </button>

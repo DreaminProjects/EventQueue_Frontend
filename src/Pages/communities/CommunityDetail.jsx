@@ -316,7 +316,7 @@ const CommunityDetail = () => {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Cover Image Banner */}
-      <div className="w-full h-64 bg-gradient-to-r from-primary to-purple-600 relative">
+      <div className="w-full h-64 bg-primary relative">
         {community.coverImage && (
           <img
             src={community.coverImage}
@@ -385,7 +385,7 @@ const CommunityDetail = () => {
               className={`px-8 py-3 rounded-xl font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                 isMember
                   ? 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-                  : 'bg-gradient-to-r from-primary to-purple-600 text-white hover:shadow-lg'
+                  : 'bg-primary text-white hover:shadow-lg'
               }`}
             >
               {joiningCommunity ? 'Loading...' : isMember ? 'Leave Community' : 'Join Community'}
@@ -730,7 +730,7 @@ const CommunityDetail = () => {
                       return (
                         <div key={message._id || index} className="flex justify-end">
                           <div className="flex flex-col items-end max-w-[70%]">
-                            <div className="bg-gradient-to-r from-primary to-purple-600 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 shadow-sm">
+                            <div className="bg-primary text-white rounded-2xl rounded-tr-sm px-4 py-2.5 shadow-sm">
                               <p className="text-sm whitespace-pre-wrap break-words">
                                 {message.content}
                               </p>
@@ -800,7 +800,7 @@ const CommunityDetail = () => {
                 <button
                   type="submit"
                   disabled={!messageInput.trim() || !connected || sendingMessage}
-                  className="w-12 h-12 flex items-center justify-center bg-gradient-to-r from-primary to-purple-600 text-white rounded-full hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
+                  className="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-full hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
                   title="Send message"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { productsAPI } from '../../services/api';
 import AdminLayout from '../../components/admin/AdminLayout';
+import ConfirmDialog from '../../components/ui/ConfirmDialog';
 
 const CATEGORIES = [
   'Event Apparel',
@@ -141,15 +142,22 @@ const AdminProducts = () => {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this product?')) return;
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const handleDelete = (id) => setPendingDelete(id);
+
+  const confirmDelete = async () => {
+    setDeleting(true);
     try {
-      await productsAPI.delete(id);
-      toast.success('Product deleted successfully!');
+      await productsAPI.delete(pendingDelete);
+      toast.success('Product deleted');
+      setPendingDelete(null);
       fetchProducts();
     } catch (error) {
       console.error('Error deleting product:', error);
       toast.error('Failed to delete product');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -179,7 +187,7 @@ const AdminProducts = () => {
     return (
       <AdminLayout title="Products Management" subtitle="Add and manage shop products">
         <div className="min-h-screen flex justify-center items-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
         </div>
       </AdminLayout>
     );
@@ -192,7 +200,7 @@ const AdminProducts = () => {
         
           <button
             onClick={() => setShowForm(!showForm)}
-            className="px-6 py-3 bg-blue-200 text-black rounded-lg font-medium hover:bg-blue-600 transition"
+            className="px-6 py-3 bg-primary-200 text-black rounded-lg font-medium hover:bg-primary-600 transition"
           >
             {showForm ? 'Cancel' : 'Add Product'}
           </button>
@@ -216,7 +224,7 @@ const AdminProducts = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
                 <div>
@@ -228,7 +236,7 @@ const AdminProducts = () => {
                     value={formData.category}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   >
                     <option value="">Select Category</option>
                     {CATEGORIES.map((cat) => (
@@ -247,7 +255,7 @@ const AdminProducts = () => {
                     onChange={handleChange}
                     required
                     min="0"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
                 <div>
@@ -260,7 +268,7 @@ const AdminProducts = () => {
                     value={formData.comparePrice}
                     onChange={handleChange}
                     min="0"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
                 <div>
@@ -274,7 +282,7 @@ const AdminProducts = () => {
                     onChange={handleChange}
                     required
                     min="0"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
                 <div>
@@ -287,7 +295,7 @@ const AdminProducts = () => {
                     value={formData.tags}
                     onChange={handleChange}
                     placeholder="e.g., popular, sale, new"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                   />
                 </div>
               </div>
@@ -302,7 +310,7 @@ const AdminProducts = () => {
                   onChange={handleChange}
                   required
                   rows={4}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
                 />
               </div>
 
@@ -329,7 +337,7 @@ const AdminProducts = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition disabled:opacity-50"
+                  className="px-6 py-3 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition disabled:opacity-50"
                 >
                   {submitting ? 'Saving...' : editingProduct ? 'Update Product' : 'Add Product'}
                 </button>
@@ -373,7 +381,7 @@ const AdminProducts = () => {
                 </div>
               </div>
               <div className="p-4">
-                <span className="text-xs text-indigo-600 font-medium">{product.category}</span>
+                <span className="text-xs text-primary-600 font-medium">{product.category}</span>
                 <h3 className="font-semibold text-gray-900 mt-1">{product.name}</h3>
                 <p className="text-sm text-gray-500 mt-1 line-clamp-2">{product.description}</p>
                 <div className="flex items-center justify-between mt-3">
@@ -387,7 +395,7 @@ const AdminProducts = () => {
                 <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t">
                   <button
                     onClick={() => handleEdit(product)}
-                    className="px-3 py-1 text-sm bg-indigo-100 text-indigo-600 rounded hover:bg-indigo-200"
+                    className="px-3 py-1 text-sm bg-primary-100 text-primary-600 rounded hover:bg-primary-200"
                   >
                     Edit
                   </button>
@@ -399,7 +407,7 @@ const AdminProducts = () => {
                   </button>
                   <button
                     onClick={() => handleToggleFeatured(product._id)}
-                    className="px-3 py-1 text-sm bg-purple-100 text-purple-600 rounded hover:bg-purple-200"
+                    className="px-3 py-1 text-sm bg-primary-100 text-primary-600 rounded hover:bg-primary-200"
                   >
                     {product.isFeatured ? 'Unfeature' : 'Feature'}
                   </button>
@@ -421,6 +429,15 @@ const AdminProducts = () => {
           </div>
         )}
       </div>
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Delete this product?"
+        message="The product will be removed from the shop. This cannot be undone."
+        confirmLabel="Delete product"
+        busy={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </AdminLayout>
   );
 };

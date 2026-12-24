@@ -88,7 +88,7 @@ const AdminOrders = () => {
       case 'delivered':
         return 'bg-green-100 text-green-800';
       case 'shipped':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-primary-100 text-primary-800';
       case 'processing':
         return 'bg-yellow-100 text-yellow-800';
       case 'pending':
@@ -120,7 +120,7 @@ const AdminOrders = () => {
         <button
           onClick={() => handleStatusFilter('')}
           className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap ${
-            statusFilter === '' ? 'bg-blue-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
+            statusFilter === '' ? 'bg-primary-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
           }`}
         >
           All
@@ -128,7 +128,7 @@ const AdminOrders = () => {
         <button
           onClick={() => handleStatusFilter('pending')}
           className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap ${
-            statusFilter === 'pending' ? 'bg-blue-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
+            statusFilter === 'pending' ? 'bg-primary-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
           }`}
         >
           Pending
@@ -136,7 +136,7 @@ const AdminOrders = () => {
         <button
           onClick={() => handleStatusFilter('processing')}
           className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap ${
-            statusFilter === 'processing' ? 'bg-blue-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
+            statusFilter === 'processing' ? 'bg-primary-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
           }`}
         >
           Processing
@@ -144,7 +144,7 @@ const AdminOrders = () => {
         <button
           onClick={() => handleStatusFilter('shipped')}
           className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap ${
-            statusFilter === 'shipped' ? 'bg-blue-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
+            statusFilter === 'shipped' ? 'bg-primary-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
           }`}
         >
           Shipped
@@ -152,7 +152,7 @@ const AdminOrders = () => {
         <button
           onClick={() => handleStatusFilter('delivered')}
           className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap ${
-            statusFilter === 'delivered' ? 'bg-blue-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
+            statusFilter === 'delivered' ? 'bg-primary-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
           }`}
         >
           Delivered
@@ -160,7 +160,7 @@ const AdminOrders = () => {
         <button
           onClick={() => handleStatusFilter('cancelled')}
           className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap ${
-            statusFilter === 'cancelled' ? 'bg-blue-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
+            statusFilter === 'cancelled' ? 'bg-primary-200 text-black' : 'bg-white text-slate-600 border border-slate-200'
           }`}
         >
           Cancelled

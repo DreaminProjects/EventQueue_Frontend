@@ -124,7 +124,7 @@ const Calendar = () => {
               </button>
               <Link
                 to="/events"
-                className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-medium"
+                className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition font-medium"
               >
                 List View
               </Link>
@@ -159,7 +159,7 @@ const Calendar = () => {
         <div className="bg-white rounded-xl shadow-sm p-6">
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-600"></div>
             </div>
           ) : (
             <>
@@ -185,11 +185,11 @@ const Calendar = () => {
                         !date
                           ? 'bg-slate-50 border-slate-100'
                           : isToday(date)
-                          ? 'bg-indigo-50 border-indigo-300 border-2'
+                          ? 'bg-primary-50 border-primary-300 border-2'
                           : isSelected(date)
-                          ? 'bg-blue-50 border-blue-300'
+                          ? 'bg-primary-50 border-primary-300'
                           : hasEvents
-                          ? 'bg-white border-slate-200 hover:border-indigo-300 cursor-pointer'
+                          ? 'bg-white border-slate-200 hover:border-primary-300 cursor-pointer'
                           : 'bg-white border-slate-200 hover:border-slate-300'
                       }`}
                       onClick={() => date && setSelectedDate(date)}
@@ -197,7 +197,7 @@ const Calendar = () => {
                       {date && (
                         <>
                           <div className={`text-sm font-semibold mb-1 ${
-                            isToday(date) ? 'text-indigo-700' : 'text-slate-600'
+                            isToday(date) ? 'text-primary-700' : 'text-slate-600'
                           }`}>
                             {date.getDate()}
                           </div>
@@ -208,7 +208,7 @@ const Calendar = () => {
                                 <Link
                                   key={event._id}
                                   to={`/events/${event._id}`}
-                                  className="block p-1.5 bg-indigo-100 hover:bg-indigo-200 rounded text-xs font-medium text-indigo-700 truncate transition"
+                                  className="block p-1.5 bg-primary-100 hover:bg-primary-200 rounded text-xs font-medium text-primary-700 truncate transition"
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   {event.title}
@@ -264,7 +264,7 @@ const Calendar = () => {
                   <Link
                     key={event._id}
                     to={`/events/${event._id}`}
-                    className="block p-4 border border-slate-200 rounded-lg hover:border-indigo-300 hover:shadow-md transition"
+                    className="block p-4 border border-slate-200 rounded-lg hover:border-primary-300 hover:shadow-md transition"
                   >
                     <div className="flex gap-4">
                       {event.image && (
@@ -297,7 +297,7 @@ const Calendar = () => {
                             {event.location || event.address?.city || 'Location TBA'}
                           </span>
                           {event.category && (
-                            <span className="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded-full">
+                            <span className="px-2 py-0.5 bg-primary-100 text-primary-700 rounded-full">
                               {event.category}
                             </span>
                           )}
@@ -315,8 +315,8 @@ const Calendar = () => {
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-white rounded-xl shadow-sm p-6">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
-                <CalendarIcon className="w-6 h-6 text-indigo-600" />
+              <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                <CalendarIcon className="w-6 h-6 text-primary-600" />
               </div>
               <div>
                 <p className="text-sm text-slate-600">Total Events</p>
@@ -347,8 +347,8 @@ const Calendar = () => {
 
           <div className="bg-white rounded-xl shadow-sm p-6">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>

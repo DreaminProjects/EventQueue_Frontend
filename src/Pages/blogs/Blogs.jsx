@@ -103,7 +103,7 @@ const Blogs = () => {
               />
               {/* <button
                 type="submit"
-                className="px-8 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-medium"
+                className="px-8 py-3 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors font-medium"
               >
                 SEARCH NOW
               </button> */}

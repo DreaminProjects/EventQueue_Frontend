@@ -125,7 +125,7 @@ const AdminDashboard = () => {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium whitespace-nowrap transition-colors relative ${
               activeTab === tab.id
-                ? 'bg-blue-200 text-black'
+                ? 'bg-primary-200 text-black'
                 : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
             }`}
           >

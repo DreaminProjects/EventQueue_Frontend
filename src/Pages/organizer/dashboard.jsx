@@ -5,6 +5,7 @@ import { eventsAPI } from '../../services/api';
 import CreateEventModal from '../../components/admin/modals/CreateEventModal';
 import EditEventModal from '../../components/admin/modals/EditEventModal';
 import { resolveAssetUrl } from '../../config.js';
+import ConfirmDialog from '../../components/ui/ConfirmDialog';
 
 const OrganizerDashboard = () => {
   const { user, isAuthenticated } = useAuth();
@@ -16,6 +17,8 @@ const OrganizerDashboard = () => {
   const [bookings, setBookings] = useState([]);
   const [editingEvent, setEditingEvent] = useState(null);
   const [creating, setCreating] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -47,14 +50,18 @@ const OrganizerDashboard = () => {
     }
   };
 
-  const handleDeleteEvent = async (eventId) => {
-    if (window.confirm('Are you sure you want to delete this event?')) {
-      try {
-        await eventsAPI.delete(eventId);
-        fetchData();
-      } catch (err) {
-        console.error('Error deleting event:', err);
-      }
+  const handleDeleteEvent = (eventId) => setPendingDelete(eventId);
+
+  const confirmDeleteEvent = async () => {
+    setDeleting(true);
+    try {
+      await eventsAPI.delete(pendingDelete);
+      setPendingDelete(null);
+      fetchData();
+    } catch (err) {
+      console.error('Error deleting event:', err);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -217,7 +224,7 @@ const OrganizerDashboard = () => {
       case 'pending': return 'bg-yellow-100 text-yellow-700';
       case 'draft': return 'bg-slate-100 text-slate-700';
       case 'cancelled': return 'bg-red-100 text-red-700';
-      case 'completed': return 'bg-blue-100 text-blue-700';
+      case 'completed': return 'bg-primary-100 text-primary-700';
       default: return 'bg-slate-100 text-slate-700';
     }
   };
@@ -241,7 +248,7 @@ const OrganizerDashboard = () => {
           </div>
           <button
             onClick={handleCreate}
-            className="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold bg-blue-200 hover:bg-blue-600 transition-colors flex items-center gap-2"
+            className="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold bg-primary-200 hover:bg-primary-600 transition-colors flex items-center gap-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
@@ -256,9 +263,9 @@ const OrganizerDashboard = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium whitespace-nowrap hover:bg-blue-300 transition-colors ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium whitespace-nowrap hover:bg-primary-300 transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-blue-500 text-black hover:bg-blue-600'
+                  ? 'bg-primary-500 text-black hover:bg-primary-600'
                   : 'bg-white text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -281,8 +288,8 @@ const OrganizerDashboard = () => {
                     <p className="text-slate-500 text-sm">Total Events</p>
                     <p className="text-3xl font-bold text-slate-800">{stats?.totalEvents || 0}</p>
                   </div>
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                   </div>
@@ -309,8 +316,8 @@ const OrganizerDashboard = () => {
                     <p className="text-slate-500 text-sm">Total Revenue</p>
                     <p className="text-3xl font-bold text-slate-800">NPR {stats?.totalRevenue?.toLocaleString() || 0}</p>
                   </div>
-                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                    <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                    <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
@@ -448,7 +455,7 @@ const OrganizerDashboard = () => {
                           </Link>
                           <button
                             onClick={() => handleEdit(event)}
-                            className="p-2 text-slate-400 hover:text-blue-600 transition-colors"
+                            className="p-2 text-slate-400 hover:text-primary-600 transition-colors"
                             title="Edit"
                           >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -654,6 +661,15 @@ const OrganizerDashboard = () => {
             onSave={handleSaveEdit}
           />
         )}
+        <ConfirmDialog
+          open={pendingDelete !== null}
+          title="Delete this event?"
+          message="Your event will be removed and attendees will no longer see it. This cannot be undone."
+          confirmLabel="Delete event"
+          busy={deleting}
+          onConfirm={confirmDeleteEvent}
+          onCancel={() => setPendingDelete(null)}
+        />
       </div>
     </div>
   );

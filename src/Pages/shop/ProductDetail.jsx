@@ -171,7 +171,7 @@ const ProductDetail = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex justify-center items-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
   }
@@ -180,7 +180,7 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen flex flex-col justify-center items-center">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Product not found</h2>
-        <Link to="/shop" className="text-indigo-600 hover:underline">
+        <Link to="/shop" className="text-primary-600 hover:underline">
           Back to Shop
         </Link>
       </div>
@@ -221,7 +221,7 @@ const ProductDetail = () => {
                       key={index}
                       src={img}
                       alt={`${product.name} ${index + 1}`}
-                      className="w-20 h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent hover:border-indigo-500"
+                      className="w-20 h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent hover:border-primary-500"
                     />
                   ))}
                 </div>
@@ -231,7 +231,7 @@ const ProductDetail = () => {
             {/* Details */}
             <div className="space-y-6">
               <div>
-                <span className="inline-block px-3 py-1 text-sm font-medium text-indigo-600 bg-indigo-50 rounded-full">
+                <span className="inline-block px-3 py-1 text-sm font-medium text-primary-600 bg-primary-50 rounded-full">
                   {product.category}
                 </span>
                 <h1 className="mt-4 text-3xl font-bold text-gray-900">
@@ -306,8 +306,8 @@ const ProductDetail = () => {
                         onClick={() => setSelectedSize(size.name)}
                         className={`px-4 py-2 rounded-lg border transition ${
                           selectedSize === size.name
-                            ? 'border-indigo-600 bg-indigo-50 text-indigo-600'
-                            : 'border-gray-300 hover:border-indigo-500'
+                            ? 'border-primary-600 bg-primary-50 text-primary-600'
+                            : 'border-gray-300 hover:border-primary-500'
                         }`}
                       >
                         {size.name}
@@ -328,7 +328,7 @@ const ProductDetail = () => {
                         onClick={() => setSelectedColor(color.name)}
                         className={`w-10 h-10 rounded-full border-2 transition ${
                           selectedColor === color.name
-                            ? 'border-indigo-600 ring-2 ring-indigo-200'
+                            ? 'border-primary-600 ring-2 ring-primary-200'
                             : 'border-gray-300'
                         }`}
                         style={{ backgroundColor: color.hex || color.name }}
@@ -371,7 +371,7 @@ const ProductDetail = () => {
                   className={`flex-1 py-4 rounded-xl font-semibold text-lg transition ${
                     product.stock === 0
                       ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
-                      : 'bg-indigo-600 text-white hover:bg-indigo-700'
+                      : 'bg-primary-600 text-white hover:bg-primary-700'
                   }`}
                 >
                   Add to Cart
@@ -404,7 +404,7 @@ const ProductDetail = () => {
             {user && (
               <button
                 onClick={() => setShowReviewForm(!showReviewForm)}
-                className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+                className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition"
               >
                 Write a Review
               </button>
@@ -481,7 +481,7 @@ const ProductDetail = () => {
                       value={newReview.title}
                       onChange={(e) => setNewReview({ ...newReview, title: e.target.value })}
                       placeholder="Summarize your experience"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       maxLength={100}
                     />
                   </div>
@@ -494,7 +494,7 @@ const ProductDetail = () => {
                       value={newReview.comment}
                       onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
                       placeholder="Share your thoughts about this product..."
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       rows={4}
                       maxLength={1000}
                       required
@@ -505,7 +505,7 @@ const ProductDetail = () => {
                     <button
                       type="submit"
                       disabled={submittingReview}
-                      className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition disabled:opacity-50"
+                      className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition disabled:opacity-50"
                     >
                       {submittingReview ? 'Submitting...' : 'Submit Review'}
                     </button>
@@ -523,7 +523,7 @@ const ProductDetail = () => {
               {/* Reviews */}
               {reviewsLoading ? (
                 <div className="flex justify-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
                 </div>
               ) : reviews.length === 0 ? (
                 <div className="text-center py-12">
@@ -539,8 +539,8 @@ const ProductDetail = () => {
                     <div key={review._id} className="border-b border-gray-100 pb-6 last:border-0">
                       <div className="flex items-start justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
-                            <span className="text-indigo-600 font-semibold">
+                          <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                            <span className="text-primary-600 font-semibold">
                               {review.user?.fullName?.charAt(0) || 'U'}
                             </span>
                           </div>
@@ -568,7 +568,7 @@ const ProductDetail = () => {
 
                       <button
                         onClick={() => handleMarkHelpful(review._id)}
-                        className="mt-3 text-sm text-gray-500 hover:text-indigo-600 flex items-center gap-1"
+                        className="mt-3 text-sm text-gray-500 hover:text-primary-600 flex items-center gap-1"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />

@@ -54,7 +54,7 @@ const ContactPage = () => {
       {/* Header - Refined Slate Style */}
       <div className="bg-slate-50 border-b border-slate-200 py-16">
         <div className="max-w-6xl mx-auto px-4 lg:px-8">
-          <span className="text-indigo-600 font-bold tracking-widest uppercase text-xs">Contact Us</span>
+          <span className="text-primary-600 font-bold tracking-widest uppercase text-xs">Contact Us</span>
           <h1 className="text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Let's start a conversation</h1>
           <p className="text-slate-500 text-lg mt-4 max-w-2xl">
             We'd love to hear from you. Whether you have a question about features, trials, pricing, or anything else, our team is ready to answer.
@@ -91,7 +91,7 @@ const ContactPage = () => {
 
             {/* Simple Business Hours Card */}
             <div className="p-8 bg-slate-900 rounded-2xl text-white shadow-xl">
-              <h3 className="text-lg font-bold mb-4 text-indigo-400">Business Hours</h3>
+              <h3 className="text-lg font-bold mb-4 text-primary-400">Business Hours</h3>
               <div className="space-y-3 text-sm opacity-90">
                 <div className="flex justify-between border-b border-white/10 pb-2">
                   <span>Mon - Fri</span>
@@ -158,7 +158,7 @@ const ContactPage = () => {
       {/* Tailwind Component CSS (Add to global CSS or use inline as above) */}
       <style>{`
         .form-input-style {
-          @apply w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all duration-200 placeholder:text-slate-400 text-slate-700;
+          @apply w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all duration-200 placeholder:text-slate-400 text-slate-700;
         }
       `}</style>
     </main>

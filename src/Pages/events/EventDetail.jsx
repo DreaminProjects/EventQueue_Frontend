@@ -233,7 +233,7 @@ const EventDetail = () => {
               <div className="grid sm:grid-cols-2 gap-4 mb-6">
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
                   <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" strokeWidth="2">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
                       <line x1="16" y1="2" x2="16" y2="6"/>
                       <line x1="8" y1="2" x2="8" y2="6"/>
@@ -249,7 +249,7 @@ const EventDetail = () => {
 
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
                   <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" strokeWidth="2">
                       <circle cx="12" cy="12" r="10"/>
                       <polyline points="12 6 12 12 16 14"/>
                     </svg>
@@ -262,7 +262,7 @@ const EventDetail = () => {
 
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
                   <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" strokeWidth="2">
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                       <circle cx="12" cy="10" r="3"/>
                     </svg>
@@ -278,7 +278,7 @@ const EventDetail = () => {
 
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
                   <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" strokeWidth="2">
                       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                       <circle cx="9" cy="7" r="4"/>
                       <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
@@ -449,7 +449,7 @@ const EventDetail = () => {
                       onClick={() => setPaymentMethod('khalti')}
                       className={`p-3 border-2 rounded-lg flex flex-col items-center gap-1 transition ${
                         paymentMethod === 'khalti'
-                          ? 'border-purple-500 bg-purple-50'
+                          ? 'border-primary-500 bg-primary-50'
                           : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
@@ -459,7 +459,7 @@ const EventDetail = () => {
                         className="h-6"
                         onError={(e) => { e.target.style.display = 'none'; }}
                       />
-                      <span className={`text-xs font-medium ${paymentMethod === 'khalti' ? 'text-purple-700' : 'text-slate-600'}`}>
+                      <span className={`text-xs font-medium ${paymentMethod === 'khalti' ? 'text-primary-700' : 'text-slate-600'}`}>
                         Khalti
                       </span>
                     </button>
@@ -479,7 +479,7 @@ const EventDetail = () => {
                     : selectedTicket && getAvailableTickets(selectedTicket) === 0
                     ? 'bg-slate-400 cursor-not-allowed'
                     : paymentMethod === 'khalti'
-                    ? 'bg-purple-600 hover:bg-purple-700'
+                    ? 'bg-primary-600 hover:bg-primary-700'
                     : 'bg-green-600 hover:bg-green-700'
                 }`}
               >

@@ -122,7 +122,7 @@ const Profile = () => {
               {/* Profile Image */}
               <div className="relative group">
                 <div className="relative">
-                  <div className="w-40 h-40 rounded-full overflow-hidden bg-gradient-to-br from-primary to-indigo-600 p-1 shadow-2xl">
+                  <div className="w-40 h-40 rounded-full overflow-hidden bg-primary p-1 shadow-2xl">
                     {imagePreview ? (
                       <img
                         src={imagePreview}
@@ -130,7 +130,7 @@ const Profile = () => {
                         className="w-full h-full rounded-full object-cover bg-white"
                       />
                     ) : (
-                      <div className="w-full h-full rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center text-white text-5xl font-bold">
+                      <div className="w-full h-full rounded-full bg-primary flex items-center justify-center text-white text-5xl font-bold">
                         {user?.fullName?.charAt(0)?.toUpperCase() || 'U'}
                       </div>
                     )}
@@ -169,7 +169,7 @@ const Profile = () => {
                 </h1>
                 <p className="text-lg text-slate-600 mb-4">{user?.email}</p>
                 <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
-                  <span className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-primary to-indigo-600 text-white rounded-full text-sm font-medium shadow-lg">
+                  <span className="inline-flex items-center px-4 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-lg">
                     <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
                     </svg>
@@ -267,7 +267,7 @@ const Profile = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="px-8 py-3 bg-gradient-to-r from-primary to-indigo-600 text-white rounded-xl hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-0.5 font-medium"
+                    className="px-8 py-3 bg-primary text-white rounded-xl hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-0.5 font-medium"
                   >
                     {loading ? (
                       <span className="flex items-center gap-2">
@@ -294,9 +294,9 @@ const Profile = () => {
               <div className="space-y-8">
                 {/* Info Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  <div className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100">
+                  <div className="p-6 bg-primary rounded-xl border border-primary-100">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 bg-blue-500 rounded-lg">
+                      <div className="p-3 bg-primary-500 rounded-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
@@ -308,9 +308,9 @@ const Profile = () => {
                     </div>
                   </div>
 
-                  <div className="p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-100">
+                  <div className="p-6 bg-white rounded-xl border border-primary-100">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 bg-purple-500 rounded-lg">
+                      <div className="p-3 bg-primary-500 rounded-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
@@ -322,7 +322,7 @@ const Profile = () => {
                     </div>
                   </div>
 
-                  <div className="p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border border-green-100">
+                  <div className="p-6 bg-white rounded-xl border border-green-100">
                     <div className="flex items-start gap-4">
                       <div className="p-3 bg-green-500 rounded-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -336,7 +336,7 @@ const Profile = () => {
                     </div>
                   </div>
 
-                  <div className="p-6 bg-gradient-to-br from-orange-50 to-red-50 rounded-xl border border-orange-100">
+                  <div className="p-6 bg-white rounded-xl border border-orange-100">
                     <div className="flex items-start gap-4">
                       <div className="p-3 bg-orange-500 rounded-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -352,7 +352,7 @@ const Profile = () => {
                     </div>
                   </div>
 
-                  <div className="p-6 bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl border border-teal-100">
+                  <div className="p-6 bg-white rounded-xl border border-teal-100">
                     <div className="flex items-start gap-4">
                       <div className="p-3 bg-teal-500 rounded-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -366,7 +366,7 @@ const Profile = () => {
                     </div>
                   </div>
 
-                  <div className="p-6 bg-gradient-to-br from-yellow-50 to-amber-50 rounded-xl border border-yellow-100">
+                  <div className="p-6 bg-white rounded-xl border border-yellow-100">
                     <div className="flex items-start gap-4">
                       <div className="p-3 bg-yellow-500 rounded-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -390,7 +390,7 @@ const Profile = () => {
                       className="p-4 border-2 border-slate-200 rounded-xl hover:border-primary hover:shadow-lg transition-all group text-left"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="p-3 bg-blue-100 text-blue-600 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
+                        <div className="p-3 bg-primary-100 text-primary-600 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
                           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
                           </svg>
@@ -407,7 +407,7 @@ const Profile = () => {
                       className="p-4 border-2 border-slate-200 rounded-xl hover:border-primary hover:shadow-lg transition-all group text-left"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="p-3 bg-purple-100 text-purple-600 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
+                        <div className="p-3 bg-primary-100 text-primary-600 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
                           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                           </svg>

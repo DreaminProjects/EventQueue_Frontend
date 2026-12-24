@@ -7,6 +7,7 @@ import AdminLayout from '../../components/admin/AdminLayout';
 import EventCard from '../../components/admin/cards/EventCard';
 import EditEventModal from '../../components/admin/modals/EditEventModal';
 import CreateEventModal from '../../components/admin/modals/CreateEventModal';
+import ConfirmDialog from '../../components/ui/ConfirmDialog';
 
 const AdminEvents = () => {
   const { user, isAuthenticated } = useAuth();
@@ -17,6 +18,8 @@ const AdminEvents = () => {
   const [editingEvent, setEditingEvent] = useState(null);
   const [creating, setCreating] = useState(false);
   const [filter, setFilter] = useState('all');
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated || user?.role !== 'admin') {
@@ -264,15 +267,20 @@ const AdminEvents = () => {
     }
   };
 
-  const handleDelete = async (eventId) => {
-    if (!window.confirm('Are you sure you want to delete this event?')) return;
+  const handleDelete = (eventId) => setPendingDelete(eventId);
+
+  const confirmDelete = async () => {
+    setDeleting(true);
     try {
-      await eventsAPI.delete(eventId);
+      await eventsAPI.delete(pendingDelete);
       toast.success('Event deleted');
+      setPendingDelete(null);
       fetchEvents();
     } catch (err) {
       console.error('Error deleting event:', err);
       toast.error('Failed to delete event');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -287,7 +295,7 @@ const AdminEvents = () => {
       <div className="flex justify-end mb-2 text-black[400]">
         <button
           onClick={handleCreate}
-          className="px-6 py-3 bg-blue-200 text-black rounded-lg font-medium hover:bg-blue-600 transition"
+          className="px-6 py-3 bg-primary-200 text-black rounded-lg font-medium hover:bg-primary-600 transition"
         >
           + Create Event
         </button>
@@ -301,7 +309,7 @@ const AdminEvents = () => {
             onClick={() => setFilter(status)}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               filter === status
-                ? 'bg-blue-200 text-black'
+                ? 'bg-primary-200 text-black'
                 : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
             }`}
           >
@@ -357,6 +365,15 @@ const AdminEvents = () => {
           onSave={handleSaveEdit}
         />
       )}
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Delete this event?"
+        message="The event and its bookings view will be removed. This cannot be undone."
+        confirmLabel="Delete event"
+        busy={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </AdminLayout>
   );
 };

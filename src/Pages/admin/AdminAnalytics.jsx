@@ -50,7 +50,7 @@ const AdminAnalytics = () => {
     }
   };
 
-  const COLORS = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#ef4444'];
+  const COLORS = ['#6d28d9', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6', '#ef4444'];
 
   if (loading) {
     return (
@@ -91,8 +91,8 @@ const AdminAnalytics = () => {
                 <p className="text-slate-500 text-sm font-medium">Total Events</p>
                 <p className="text-3xl font-bold text-slate-800 mt-2">{overview?.totalEvents || 0}</p>
               </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
@@ -119,8 +119,8 @@ const AdminAnalytics = () => {
                 <p className="text-slate-500 text-sm font-medium">Venue Bookings</p>
                 <p className="text-3xl font-bold text-slate-800 mt-2">{overview?.totalVenueBookings || 0}</p>
               </div>
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
               </div>
@@ -156,7 +156,7 @@ const AdminAnalytics = () => {
                   contentStyle={{ backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '8px' }}
                 />
                 <Legend />
-                <Line type="monotone" dataKey="revenue" stroke="#6366f1" strokeWidth={2} name="Revenue (NPR)" />
+                <Line type="monotone" dataKey="revenue" stroke="#6d28d9" strokeWidth={2} name="Revenue (NPR)" />
               </LineChart>
             </ResponsiveContainer>
           </div>

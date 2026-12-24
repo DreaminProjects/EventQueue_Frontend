@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 const RecommendedEvents = ({ events, loading, basedOn }) => {
   if (loading) {
     return (
-      <section className="py-16 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+      <section className="py-16 bg-white border-y border-slate-200" aria-busy={loading}>
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <div className="h-8 bg-gray-200 rounded w-64 mx-auto mb-4 animate-pulse"></div>
@@ -32,11 +32,11 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
 
   const getRecommendationTitle = () => {
     if (basedOn === 'personal_history') {
-      return '✨ Recommended For You';
+      return 'Recommended for you';
     } else if (basedOn === 'trending') {
-      return '🔥 Trending Events';
+      return 'Trending events';
     }
-    return '🎯 Discover Events';
+    return 'Discover events';
   };
 
   const getRecommendationSubtitle = () => {
@@ -45,7 +45,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
     } else if (basedOn === 'trending') {
       return 'Most popular events this week';
     }
-    return 'Explore events you might love';
+    return 'Upcoming events from organizers on EventQueue';
   };
 
   const formatDate = (dateString) => {
@@ -66,7 +66,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+    <section className="py-16 bg-white border-y border-slate-200">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-12">
@@ -84,7 +84,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
             <Link
               key={event._id}
               to={`/events/${event._id}`}
-              className="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+              className="group bg-white rounded-xl shadow-sm hover:shadow-card border border-slate-200 transition-shadow duration-200 overflow-hidden"
             >
               {/* Event Image */}
               <div className="relative h-48 overflow-hidden">
@@ -94,7 +94,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
                     'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop'
                   }
                   alt={event.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                  className="w-full h-full object-cover transition-transform duration-300"
                   onError={(e) => {
                     e.target.src =
                       'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop';
@@ -102,7 +102,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
                 />
                 {event.category && (
                   <div className="absolute top-3 right-3">
-                    <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-indigo-600 text-xs font-semibold rounded-full">
+                    <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-primary-600 text-xs font-semibold rounded-full">
                       {event.category}
                     </span>
                   </div>
@@ -111,7 +111,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
 
               {/* Event Details */}
               <div className="p-5">
-                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors line-clamp-2">
                   {event.title}
                 </h3>
 
@@ -120,7 +120,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
                   {event.startDate && (
                     <div className="flex items-center gap-2">
                       <svg
-                        className="w-4 h-4 text-indigo-500 flex-shrink-0"
+                        className="w-4 h-4 text-primary-500 flex-shrink-0"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -141,7 +141,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
                   {(event.venueName || event.venueType === 'online') && (
                     <div className="flex items-center gap-2">
                       <svg
-                        className="w-4 h-4 text-indigo-500 flex-shrink-0"
+                        className="w-4 h-4 text-primary-500 flex-shrink-0"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -167,7 +167,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
 
                   {/* Price */}
                   <div className="flex items-center justify-between mt-4 pt-3 border-t">
-                    <span className="text-lg font-bold text-indigo-600">
+                    <span className="text-lg font-bold text-primary-600">
                       {formatPrice(event.pricing)}
                     </span>
                     <span className="text-xs text-gray-500">
@@ -184,7 +184,7 @@ const RecommendedEvents = ({ events, loading, basedOn }) => {
         <div className="text-center">
           <Link
             to="/events"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors shadow-lg hover:shadow-xl"
+            className="inline-flex items-center gap-2 px-8 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors shadow-lg hover:shadow-xl"
           >
             <span>Explore All Events</span>
             <svg

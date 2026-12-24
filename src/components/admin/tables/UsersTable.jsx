@@ -33,7 +33,7 @@ const UsersTable = ({ users, onUpdateRole }) => {
                 <td className="py-4 px-6">
                   <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
                     u.role === 'admin' ? 'bg-red-100 text-red-700' :
-                    u.role === 'organizer' ? 'bg-purple-100 text-purple-700' :
+                    u.role === 'organizer' ? 'bg-primary-100 text-primary-700' :
                     'bg-slate-100 text-slate-700'
                   }`}>
                     {u.role}

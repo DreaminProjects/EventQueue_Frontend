@@ -86,7 +86,9 @@ function App() {
             <Router>
               <NotificationProvider>
                 <div className="min-h-screen flex flex-col">
+                  <a href="#main-content" className="skip-link">Skip to content</a>
                   <Header />
+                  <main id="main-content" className="flex flex-1 flex-col">
                   <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/login" element={<LoginPage />} />
@@ -156,6 +158,7 @@ function App() {
                   {/* 404 Catch-all Route - Must be last */}
                   <Route path="*" element={<NotFound />} />
                   </Routes>
+                  </main>
                   <Footer />
                 </div>
               </NotificationProvider>

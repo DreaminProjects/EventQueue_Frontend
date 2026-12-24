@@ -46,10 +46,10 @@ const LoginPage = () => {
             alt="Event Speaker"
             className="w-full h-full object-cover object-top"
           />
-          {/* White card overlay to hide watermark */}
-          <div className="absolute bottom-8 right-8 left-8 bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-xl">
-            <h3 className="text-lg font-semibold text-slate-800 mb-3">Join the EventQueue Community</h3>
-            <p className="text-slate-500 text-sm mb-4">Access exclusive events, connect with like-minded people, and create unforgettable memories.</p>
+          {/* Summary card (replace photo with an owned/licensed one) */}
+          <div className="absolute bottom-8 right-8 left-8 bg-white p-6 rounded-lg border border-slate-200">
+            <h3 className="text-lg font-semibold text-slate-800 mb-3">Your EventQueue account</h3>
+            <p className="text-slate-500 text-sm mb-4">Tickets, venue bookings, orders and communities in one account.</p>
             
           </div>
         </div>
@@ -61,7 +61,7 @@ const LoginPage = () => {
             <p className="text-slate-500 mb-8">Sign in to your account to continue</p>
 
             {serverError && (
-              <div className="flex items-center gap-3 bg-red-50 border border-red-200 text-red-500 px-4 py-3 rounded-lg mb-6 text-sm">
+              <div role="alert" className="flex items-center gap-3 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 text-sm">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="12" cy="12" r="10"/>
                   <line x1="12" y1="8" x2="12" y2="12"/>
@@ -97,15 +97,19 @@ const LoginPage = () => {
             <form onSubmit={formik.handleSubmit} className="space-y-5">
               {/* Email */}
               <div>
-                <label className="block text-sm font-medium mb-2">Email Address</label>
+                <label htmlFor="login-email" className="block text-sm font-medium mb-2">Email address</label>
                 <div className={`flex items-center gap-3 px-4 py-3 border rounded-lg transition-all ${formik.touched.email && formik.errors.email ? 'border-red-500' : 'border-slate-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10'}`}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                     <polyline points="22,6 12,13 2,6"/>
                   </svg>
                   <input
+                    id="login-email"
                     type="email"
                     name="email"
+                    autoComplete="email"
+                    aria-invalid={Boolean(formik.touched.email && formik.errors.email)}
+                    aria-describedby={formik.touched.email && formik.errors.email ? 'login-email-error' : undefined}
                     placeholder="you@example.com"
                     className="w-full outline-none text-sm"
                     value={formik.values.email}
@@ -114,28 +118,32 @@ const LoginPage = () => {
                   />
                 </div>
                 {formik.touched.email && formik.errors.email && (
-                  <span className="text-red-500 text-xs mt-1">{formik.errors.email}</span>
+                  <span id="login-email-error" role="alert" className="block text-red-700 text-xs mt-1">{formik.errors.email}</span>
                 )}
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-sm font-medium mb-2">Password</label>
+                <label htmlFor="login-password" className="block text-sm font-medium mb-2">Password</label>
                 <div className={`flex items-center gap-3 px-4 py-3 border rounded-lg transition-all ${formik.touched.password && formik.errors.password ? 'border-red-500' : 'border-slate-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10'}`}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                   </svg>
                   <input
+                    id="login-password"
                     type={showPassword ? 'text' : 'password'}
                     name="password"
+                    autoComplete="current-password"
+                    aria-invalid={Boolean(formik.touched.password && formik.errors.password)}
+                    aria-describedby={formik.touched.password && formik.errors.password ? 'login-password-error' : undefined}
                     placeholder="Enter your password"
                     className="w-full outline-none text-sm"
                     value={formik.values.password}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                   />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-slate-600">
+                  <button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="w-11 h-11 flex items-center justify-center text-slate-500 hover:text-slate-700">
                     {showPassword ? (
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
@@ -150,7 +158,7 @@ const LoginPage = () => {
                   </button>
                 </div>
                 {formik.touched.password && formik.errors.password && (
-                  <span className="text-red-500 text-xs mt-1">{formik.errors.password}</span>
+                  <span id="login-password-error" role="alert" className="block text-red-700 text-xs mt-1">{formik.errors.password}</span>
                 )}
               </div>
 
@@ -172,7 +180,7 @@ const LoginPage = () => {
               <button
                 type="submit"
                 disabled={formik.isSubmitting}
-                className="w-full bg-secondary text-white py-3 rounded-lg font-semibold flex items-center justify-center bg-slate-900 gap-2"
+                className="w-full min-h-11 bg-primary text-white py-3 rounded-lg font-semibold flex items-center justify-center hover:bg-primary-hover gap-2"
               >
                 {formik.isSubmitting ? (
                   <>
@@ -186,7 +194,7 @@ const LoginPage = () => {
             </form>
 
             <p className="text-center text-slate-500 text-sm mt-6">
-              Don't have an account? <Link to="/signup" className="text-primary font-medium hover:underline">Sign up for free</Link>
+              Don't have an account? <Link to="/signup" className="text-primary font-medium hover:underline">Create an account</Link>
             </p>
           </div>
         </div>

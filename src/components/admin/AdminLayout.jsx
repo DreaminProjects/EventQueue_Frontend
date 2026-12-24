@@ -17,7 +17,7 @@ const AdminLayout = ({ children, title, subtitle }) => {
       {/* Sidebar - Solid White */}
       <aside className="w-64 bg-grey-800 flex flex-col py-6 px-4 border-r border-black-200 sticky top-0 h-screen">
         <div className="mb-8 px-2 flex items-center gap-3">
-          <div className="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center shadow-sm">
+          <div className="w-8 h-8 bg-primary-600 rounded flex items-center justify-center shadow-sm">
             <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -34,7 +34,7 @@ const AdminLayout = ({ children, title, subtitle }) => {
               className={({ isActive }) =>
                 `flex items-center gap-5 px-5 py-4.5 rounded-md text-m font-medium transition-all ${
                   isActive
-                    ? 'bg-slate-100 text-indigo-600 shadow-sm border border-slate-200'
+                    ? 'bg-slate-100 text-primary-600 shadow-sm border border-slate-200'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 bg-slate-200/0 hover:shadow-sm'
                 }`
               }
